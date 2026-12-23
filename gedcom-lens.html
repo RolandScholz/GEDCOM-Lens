@@ -2917,34 +2917,68 @@ function recomputeCountries() {
 }
 function renderLegend() {
   const el = $('legend');
+  const famPeople = (relMode === 'fam' && relData && relData.boxes)
+    ? [...new Set(relData.boxes.map(b => b.p))]
+    : null;
   if (colorMode === 'surname') {
     if (!D || !sinfo) { el.style.display = 'none'; return; }
+    let stats = sinfo.stats;
+    let noSurname = sinfo.noSurname;
+    if (famPeople) {
+      const counts = new Map();
+      noSurname = 0;
+      for (const p of famPeople) {
+        if (!p.scKeys || !p.scKeys.length) { noSurname++; continue; }
+        for (const k of p.scKeys) counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      stats = sinfo.stats
+        .filter(s => counts.has(s.key))
+        .map(s => ({ ...s, count: counts.get(s.key) }))
+        .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+    }
     let h = '<div class="hd"><span>' + esc(tr('legSurnameHeader')) + '</span><button data-act="closeLegend" style="padding:2px 7px;font-size:12px;">✕</button></div>';
     if (sfilter !== null && sMatches.length > 0) {
       const sObj = sfilter === '-' ? null : sinfo.stats.find(x => x.key === sfilter);
       const label = sfilter === '-' ? tr('legNoSurnameShort') : (sObj ? sObj.label : sfilter);
       h += legendNav(label, sMatchIdx, sMatches.length, 'snav');
     }
-    for (const s of sinfo.stats) h += '<div class="lg' + (sfilter === s.key ? ' on' : '') + '" data-sk="' + esc(s.key) + '"><i style="background:' + s.color +
+    for (const s of stats) h += '<div class="lg' + (sfilter === s.key ? ' on' : '') + '" data-sk="' + esc(s.key) + '"><i style="background:' + s.color +
       '"></i><span>' + esc(s.label) + '</span><b>' + s.count + '</b></div>';
-    if (sinfo.noSurname) h += '<div class="lg' + (sfilter === '-' ? ' on' : '') + '" data-sk="-"><i style="background:#efece4"></i><span>' + esc(tr('legNoSurname')) + '</span><b>' + sinfo.noSurname + '</b></div>';
-    h += '<div class="hd" style="padding-top:8px"><span>' + esc(tr('legSurnames', { n: sinfo.stats.length })) + '</span></div>';
+    if (noSurname) h += '<div class="lg' + (sfilter === '-' ? ' on' : '') + '" data-sk="-"><i style="background:#efece4"></i><span>' + esc(tr('legNoSurname')) + '</span><b>' + noSurname + '</b></div>';
+    h += '<div class="hd" style="padding-top:8px"><span>' + esc(tr('legSurnames', { n: stats.length })) + '</span></div>';
     el.innerHTML = h;
     el.style.display = 'block';
     return;
   }
   if (colorMode !== 'country' || !D || !cinfo) { el.style.display = 'none'; return; }
+  let stats = cinfo.stats;
+  let unmatchedCount = cinfo.unmatchedCount;
+  let noPlace = cinfo.noPlace;
+  if (famPeople) {
+    const counts = new Map();
+    unmatchedCount = 0;
+    noPlace = 0;
+    for (const p of famPeople) {
+      if (p.cc === '-') noPlace++;
+      else if (p.cc === '?') unmatchedCount++;
+      else if (p.cc) counts.set(p.cc, (counts.get(p.cc) || 0) + 1);
+    }
+    stats = cinfo.stats
+      .filter(s => counts.has(s.key))
+      .map(s => ({ ...s, count: counts.get(s.key) }))
+      .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
+  }
   let h = '<div class="hd"><span>' + esc(tr('legHeader')) + '</span><button data-act="closeLegend" style="padding:2px 7px;font-size:12px;">✕</button></div>';
   if (cfilter !== null && cMatches.length > 0) {
     const label = cfilter === '?' ? tr('legUnknownPlace') : cfilter === '-' ? tr('legNoPlaceShort') : cfilter;
     h += legendNav(label, cMatchIdx, cMatches.length, 'cnav');
   }
   if (!tableInfo.countries) h += '<div class="hd" style="color:#b3261e">' + esc(tr('legMissingTable')) + '</div>';
-  for (const s of cinfo.stats) h += '<div class="lg' + (cfilter === s.key ? ' on' : '') + '" data-k="' + esc(s.key) + '"><i style="background:' + s.color +
+  for (const s of stats) h += '<div class="lg' + (cfilter === s.key ? ' on' : '') + '" data-k="' + esc(s.key) + '"><i style="background:' + s.color +
     '"></i><span>' + esc(s.key) + '</span><b>' + s.count + '</b></div>';
-  if (cinfo.unmatchedCount) h += '<div class="lg' + (cfilter === '?' ? ' on' : '') + '" data-k="?"><i style="background:#e0ddd4"></i><span>' + esc(tr('legUnknownPlace')) + ' <a href="#" data-act="assign">' + esc(tr('legAssign')) + '</a></span><b>' + cinfo.unmatchedCount + '</b></div>';
-  if (cinfo.noPlace) h += '<div class="lg' + (cfilter === '-' ? ' on' : '') + '" data-k="-"><i style="background:#efece4"></i><span>' + esc(tr('legNoPlace')) + '</span><b>' + cinfo.noPlace + '</b></div>';
-  h += '<div class="hd" style="padding-top:8px"><span><a href="#" data-act="reload">' + esc(tr('legReload')) + '</a> · ' + esc(tr('legCountries', { n: tableInfo.countries })) + '</span></div>';
+  if (unmatchedCount) h += '<div class="lg' + (cfilter === '?' ? ' on' : '') + '" data-k="?"><i style="background:#e0ddd4"></i><span>' + esc(tr('legUnknownPlace')) + ' <a href="#" data-act="assign">' + esc(tr('legAssign')) + '</a></span><b>' + unmatchedCount + '</b></div>';
+  if (noPlace) h += '<div class="lg' + (cfilter === '-' ? ' on' : '') + '" data-k="-"><i style="background:#efece4"></i><span>' + esc(tr('legNoPlace')) + '</span><b>' + noPlace + '</b></div>';
+  h += '<div class="hd" style="padding-top:8px"><span><a href="#" data-act="reload">' + esc(tr('legReload')) + '</a> · ' + esc(tr('legCountries', { n: famPeople ? stats.length : tableInfo.countries })) + '</span></div>';
   el.innerHTML = h;
   el.style.display = 'block';
 }
@@ -3094,6 +3128,7 @@ function relHideView() {
   $('rel').style.display = 'none';
   document.body.classList.remove('famview', 'treeview');
   if (reopenDup && dupClusters.length) renderDupModal();
+  renderLegend();
   buildMini();
   drawMini();
 }
@@ -3339,7 +3374,7 @@ function drawRel() {
     let dim = false;
     if (treeHasF) {
       if (tg === 0) { if (onlyFocus) continue; dim = true; }
-    } else if ((relMode === 'fam' || relMode === 'tree') && colorMode === 'country' && cfilter !== null && p.cc !== cfilter) {
+    } else if ((relMode === 'fam' || relMode === 'tree') && ((colorMode === 'country' && cfilter !== null && p.cc !== cfilter) || (colorMode === 'surname' && sfilter !== null && !hasSurnameMatch(p, sfilter)))) {
       if (relMode === 'tree' && onlyFocus) continue;
       dim = true;
     }
@@ -3352,8 +3387,8 @@ function drawRel() {
       else { col = '#8d887c'; bWd = 1.5; }
     }
     rctx.globalAlpha = dim ? 0.22 : 1;
-    if (colorMode === 'country') {
-      rctx.fillStyle = p.ccol; rctx.fillRect(x, y, BOX_W, BOX_H);
+    if (colorMode === 'country' || colorMode === 'surname') {
+      rctx.fillStyle = colorMode === 'country' ? p.ccol : p.scol; rctx.fillRect(x, y, BOX_W, BOX_H);
       rctx.fillStyle = SEX_STRONG[p.sex]; rctx.fillRect(x, y, lod ? 14 : 8, BOX_H);
     } else {
       rctx.fillStyle = p.sex === 'M' ? '#cfe3f7' : p.sex === 'F' ? '#f7d6e0' : '#e6e2d8';
@@ -3405,6 +3440,7 @@ function relBoxAt(px, py) {
       if (relMode === 'tree' && onlyFocus) {
         if (tags) { if (!tags[b.p.idx]) continue; }
         else if (colorMode === 'country' && cfilter !== null && b.p.cc !== cfilter) continue;
+        else if (colorMode === 'surname' && sfilter !== null && !hasSurnameMatch(b.p, sfilter)) continue;
       }
       f = b;
     }
@@ -3567,6 +3603,7 @@ function showFam(p, push) {
     famOpts: true,
     legend: true
   });
+  renderLegend();
   buildMini();
   resizeRel();
   famCenter();

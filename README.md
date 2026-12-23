@@ -12,7 +12,7 @@ All files should be placed in the same directory:
 * **`family_tree.js`** *(recommended)* – The family tree data.
   * If a **`family_tree.js`** is present in the folder, the family tree loads automatically on startup and the "Open GEDCOM" buttons are hidden.
   * Alternatively, when served via a local web server, the app automatically looks for **`family_tree.ged`**, or you can select any `.ged` file manually via the Open button or drag & drop.
-* **`countries.js`** *(optional)* – Standard mapping table (`window.COUNTRIES_TEXT`) to automatically match birthplaces to countries and color-code individuals accordingly.
+* **`countries.js`** *(recommended)* – Standard mapping table (`window.COUNTRIES_TEXT`) to automatically match birthplaces to countries and color-code individuals accordingly.
 * **`mycountries.js`** *(optional, ignored by Git)* – Personal additions/overrides (`window.MY_COUNTRIES_TEXT`) that are **merged on top of `countries.js`**. Put only your own custom countries or regions here so you can update `countries.js` from the repository without merge conflicts.
 * **`Photos/` with `Photos/photos.js`** *(optional)* – Folder for portrait photos. The `photos.js` file (`window.FOTOS`) maps GEDCOM IDs to their respective image files and optional crop rectangles.
 
