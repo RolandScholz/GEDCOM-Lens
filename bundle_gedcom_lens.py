@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bundles gedcom-lens.html, i18n.js, family_tree.js, countries.js, mycountries.js,
+Bundles gedcom-lens.html, i18n.js, search.js, family_tree.js, countries.js, mycountries.js,
 Photos/photos.js, and all linked image files from the Photos/ folder into a single
 standalone HTML file (e.g., gedcom-lens_complete.html).
 """
@@ -69,6 +69,10 @@ def build_bundle(src_dir: Path, out_file: Path) -> None:
     if (src_dir / "i18n.js").is_file():
         i18n_js = (src_dir / "i18n.js").read_text(encoding="utf-8")
 
+    search_js = ""
+    if (src_dir / "search.js").is_file():
+        search_js = (src_dir / "search.js").read_text(encoding="utf-8")
+
     family_tree_js = ""
     if (src_dir / "family_tree.js").is_file():
         family_tree_js = (src_dir / "family_tree.js").read_text(encoding="utf-8")
@@ -88,10 +92,12 @@ def build_bundle(src_dir: Path, out_file: Path) -> None:
 
     photo_map, photo_count = encode_photos_folder(photos_dir)
 
-    # 1. Replace external <script src="..."> tags for i18n.js, photos.js, countries.js, mycountries.js, and family_tree.js
+    # 1. Replace external <script src="..."> tags for i18n.js, search.js, photos.js, countries.js, mycountries.js, and family_tree.js
     script_replacements = {
         "i18n.js": i18n_js,
         "./i18n.js": i18n_js,
+        "search.js": search_js,
+        "./search.js": search_js,
         "Photos/photos.js": photos_js,
         "./Photos/photos.js": photos_js,
         "countries.js": countries_js,
@@ -188,7 +194,7 @@ def main() -> None:
         "--dir",
         type=Path,
         default=Path("."),
-        help="Source directory containing gedcom-lens.html, i18n.js, family_tree.js, countries.js, optional mycountries.js, and Photos/ (default: current directory)",
+        help="Source directory containing gedcom-lens.html, i18n.js, search.js, family_tree.js, countries.js, optional mycountries.js, and Photos/ (default: current directory)",
     )
     parser.add_argument(
         "--out",

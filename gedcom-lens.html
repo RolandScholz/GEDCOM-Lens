@@ -144,6 +144,31 @@
   #plausModal .pitem { user-select: text; }
   #plausModal .pitem.sel { background: #eef4fc; border-color: #2f5d8a; }
   #plausModal .pitem-other { margin-top: 6px; padding-top: 5px; border-top: 1px dashed #d5d0c4; font-size: 12px; color: #58534a; }
+  #searchModal { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); width: 760px; max-width: 95vw; max-height: calc(100vh - 76px);
+    overflow: auto; background: #fff; border: 1px solid #b9b3a6; border-radius: 10px; display: none; z-index: 45;
+    box-shadow: 0 10px 32px rgba(0,0,0,.3); font-size: 13px; line-height: 1.45; }
+  #searchModal .hd { padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: 0;
+    background: #faf8f3; border-bottom: 1px solid #ddd; font-size: 15px; z-index: 2; }
+  #searchModal .body { padding: 12px 14px 16px; }
+  #searchModal .stop { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+  #searchModal .sgrp { border: 1px solid #e2ddd2; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; background: #faf8f3; }
+  #searchModal .sgrp-hd { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 12.5px; }
+  #searchModal .scond { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 5px 0; }
+  #searchModal .scond select, #searchModal .scond input[type="text"], #searchModal .scond input[type="number"],
+  #searchModal .stop select, #searchModal .sgrp-hd select, #searchModal .srbar select {
+    font: inherit; padding: 4px 6px; border: 1px solid #b9b3a6; border-radius: 5px; background: #fff; }
+  #searchModal .scond input[type="text"] { flex: 1 1 150px; min-width: 110px; }
+  #searchModal .scond input.syr { width: 82px; flex: none; }
+  #searchModal .scond label.snot { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  #searchModal .sacts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 10px; }
+  #searchModal .srbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    padding: 6px 0; border-top: 1px solid #e5e0d5; border-bottom: 1px solid #e5e0d5; margin-bottom: 6px; color: #58534a; }
+  #searchModal .sres { padding: 7px 9px; border-bottom: 1px solid #eee; cursor: pointer; border-radius: 5px; }
+  #searchModal .sres:hover { background: #e6eefa; }
+  #searchModal .sres-nm { font-weight: 600; color: #1f5f9f; }
+  #searchModal .sres-dt { color: #58534a; font-size: 12.5px; margin-left: 4px; }
+  #searchModal .sres-why { color: #6b665b; font-size: 12px; margin-top: 2px; padding-left: 14px; }
+  #searchModal .smore { margin-top: 8px; text-align: center; }
   #rel { position: fixed; left: 12px; top: calc(var(--bar) + 10px); width: 340px; max-height: calc(100vh - var(--bar) - 30px);
     overflow: auto; background: #fff; border: 1px solid #b9b3a6; border-radius: 10px; padding: 10px 12px; display: none; z-index: 20;
     box-shadow: 0 6px 22px rgba(0,0,0,.25); font-size: 13px; line-height: 1.45; }
@@ -324,10 +349,10 @@
     button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
     button:hover { background: var(--surface-hover); }
     button.on { background: #2f5d8a; color: #fff; border-color: #3f75aa; }
-    #q, #rel .rw input, #colorMode, #langSel, #dupModal .dopts select, #dupModal .dopts input[type="number"] {
+    #q, #rel .rw input, #colorMode, #langSel, #dupModal .dopts select, #dupModal .dopts input[type="number"], #searchModal select, #searchModal input[type="text"], #searchModal input[type="number"] {
       background: var(--surface-alt); color: var(--fg); border-color: var(--border);
     }
-    #results, #legend, #unmatched, #statsModal, #dupModal, #plausModal, #rel, #famBar, #info, #focusChip, #mini, #mobileDrawer, .dd-menu {
+    #results, #legend, #unmatched, #statsModal, #dupModal, #plausModal, #searchModal, #rel, #famBar, #info, #focusChip, #mini, #mobileDrawer, .dd-menu {
       background: var(--surface); color: var(--fg); border-color: var(--border-mid);
     }
     .dd.open .dd-btn { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
@@ -337,23 +362,23 @@
     .dd-sep { background: var(--border-soft); }
     #relView { background: var(--bg); }
     #results div, #unmatched .um, #rel .rl div { border-bottom-color: var(--border-line); }
-    #results div.act, #results div:hover, #unmatched .um:hover, #rel .rl div.act, #rel .rl div:hover {
+    #results div.act, #results div:hover, #unmatched .um:hover, #rel .rl div.act, #rel .rl div:hover, #searchModal .sres:hover {
       background: var(--accent-bg);
     }
     #results .more, #results small, #rel .rl .more, #rel .rl small, #stat, #legend .hd, #legend .lg b,
     #unmatched .note, #unmatched .um b, #rel .note, #rel .muted, #famBar .fs, #famBar .lg,
     #plausModal .pitem.sel { background: var(--accent-bg); border-color: var(--accent); }
     #plausModal .pitem-other { border-top-color: var(--border-soft); color: var(--muted-2); }
-    #info .muted, #hint, #mobileDrawer .mstat, #statsModal .bar-val, #statsModal .kpi span, #dupModal .dsum, #dupModal .dcl-why, #plausModal .psum, #plausModal .pmsg {
+    #info .muted, #hint, #mobileDrawer .mstat, #statsModal .bar-val, #statsModal .kpi span, #dupModal .dsum, #dupModal .dcl-why, #plausModal .psum, #plausModal .pmsg, #searchModal .srbar, #searchModal .sres-dt, #searchModal .sres-why {
       color: var(--muted);
     }
     #legend .cnav, #rel .relslot.act {
       background: var(--accent-nav); border-color: var(--accent-nav-border);
     }
-    #legend .cnav span, #legend a, #statsModal a, #dupModal .dcl-mem a, #plausModal .pitem-hd a, #info a { color: var(--accent); }
+    #legend .cnav span, #legend a, #statsModal a, #dupModal .dcl-mem a, #plausModal .pitem-hd a, #searchModal .sres-nm, #info a { color: var(--accent); }
     #legend .cnav button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
     #legend .cnav button:hover, #legend .lg:hover, #legend .lg.on { background: var(--accent-bg); }
-    #unmatched .hd, #statsModal .hd, #dupModal .hd, #plausModal .hd, #statsModal .kpi, #dupModal .dopts, #dupModal .dcl, #plausModal .pitem {
+    #unmatched .hd, #statsModal .hd, #dupModal .hd, #plausModal .hd, #searchModal .hd, #searchModal .sgrp, #statsModal .kpi, #dupModal .dopts, #dupModal .dcl, #plausModal .pitem {
       background: var(--surface-alt); border-color: var(--border-soft);
     }
     #statsModal h4, #statsModal .kv, #info .nb, #relText, #mobileDrawer .mstat {
@@ -388,6 +413,7 @@
     <input id="q" type="search" placeholder="Search person (name) …" autocomplete="off" spellcheck="false">
     <div id="results"></div>
   </div>
+  <button id="searchBtn" title="Open advanced person search">Search</button>
   <button id="zin" title="Zoom in">+</button>
   <button id="zout" title="Zoom out">−</button>
   <div class="dd" id="viewsDd">
@@ -424,6 +450,7 @@
 <div id="mobileDrawer">
   <div class="mrow">
     <button id="mBtnOpen">Open GEDCOM …</button>
+    <button id="mSearchBtn">Search</button>
     <button id="mRelBtn">Relationship</button>
     <button id="mFamBtn">Ancestors &amp; Descendants</button>
     <button id="mTreeBtn">Full Chart</button>
@@ -458,6 +485,7 @@
 <div id="statsModal"></div>
 <div id="dupModal"></div>
 <div id="plausModal"></div>
+<div id="searchModal"></div>
 <div id="relView"><canvas id="rcv"></canvas>
   <div id="famBar">
     <div class="ft" id="famTitle"></div><div class="fs" id="famSub"></div>
@@ -495,6 +523,7 @@
 <script src="countries.js"></script>
 <script src="mycountries.js"></script>
 <script src="i18n.js"></script>
+<script src="search.js"></script>
 <script src="family_tree.js"></script>
 <script>
 "use strict";
@@ -2778,6 +2807,7 @@ window.addEventListener('resize', resize);
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (relVisible()) relHideView();
+    else if ($('searchModal').style.display === 'block') $('searchModal').style.display = 'none';
     else if ($('plausModal').style.display === 'block') $('plausModal').style.display = 'none';
     else if ($('dupModal').style.display === 'block') $('dupModal').style.display = 'none';
     else if ($('statsModal').style.display === 'block') $('statsModal').style.display = 'none';
@@ -2788,7 +2818,7 @@ window.addEventListener('keydown', e => {
   }
   if (!D || e.ctrlKey || e.altKey || e.metaKey) return;
   const tg = e.target && e.target.tagName;
-  if (tg === 'INPUT' || tg === 'TEXTAREA') return;
+  if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
   if (relVisible()) { relKey(e); return; }
   const step = e.shiftKey ? 450 : 110;
   let handled = true;
@@ -4664,6 +4694,264 @@ $('plausModal').addEventListener('click', e => {
   if (selText.length > 0) return;
 });
 
+
+/* ---------- Advanced Person Search Dialog ---------- */
+const SEARCH_FIELDS = [
+  { id: 'birth', key: 'searchFieldBirth', kind: 'date' },
+  { id: 'death', key: 'searchFieldDeath', kind: 'date' },
+  { id: 'marriage', key: 'searchFieldMarriage', kind: 'date' },
+  { id: 'anyName', key: 'searchFieldAnyName', kind: 'text' },
+  { id: 'givenName', key: 'searchFieldGivenName', kind: 'text' },
+  { id: 'surname', key: 'searchFieldSurname', kind: 'text' },
+  { id: 'birthPlace', key: 'searchFieldBirthPlace', kind: 'text' },
+  { id: 'deathPlace', key: 'searchFieldDeathPlace', kind: 'text' },
+  { id: 'marrPlace', key: 'searchFieldMarrPlace', kind: 'text' },
+  { id: 'residence', key: 'searchFieldResidence', kind: 'text' },
+  { id: 'occupation', key: 'searchFieldOccupation', kind: 'text' },
+  { id: 'religion', key: 'searchFieldReligion', kind: 'text' },
+  { id: 'education', key: 'searchFieldEducation', kind: 'text' },
+  { id: 'notes', key: 'searchFieldNotes', kind: 'text' },
+  { id: 'sources', key: 'searchFieldSources', kind: 'text' },
+  { id: 'anyField', key: 'searchFieldAnyField', kind: 'text' },
+  { id: 'sex', key: 'searchFieldSex', kind: 'sex' },
+  { id: 'immigration', key: 'searchFieldImmigration', kind: 'immi' }
+];
+const searchFieldKind = id => (SEARCH_FIELDS.find(f => f.id === id) || SEARCH_FIELDS[0]).kind;
+
+function defaultSearchQuery() {
+  return {
+    op: 'and',
+    includeUncertain: false,
+    groups: [
+      { op: 'and', conds: [{ field: 'anyName', type: 'contains', value: '', from: '', to: '', not: false, inferred: false }] }
+    ]
+  };
+}
+
+let searchQuery = defaultSearchQuery();
+let searchResults = [];
+let searchHasRun = false;
+let searchSort = 'name';
+let searchShown = 200;
+
+function renderSearchModal() {
+  const el = $('searchModal');
+  if (!D) { el.style.display = 'none'; return; }
+
+  let h = '<div class="hd"><div><b>' + esc(tr('searchModalTitle')) + '</b></div><button data-sact="close">' + esc(tr('close')) + '</button></div><div class="body">';
+  h += '<div class="stop">' +
+    '<label>' + esc(tr('searchCombineGroups')) + ' <select id="sTopOp">' +
+      '<option value="and"' + (searchQuery.op === 'and' ? ' selected' : '') + '>' + esc(tr('searchOpAnd')) + '</option>' +
+      '<option value="or"' + (searchQuery.op === 'or' ? ' selected' : '') + '>' + esc(tr('searchOpOr')) + '</option>' +
+    '</select></label>' +
+    '<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="sUncertain"' + (searchQuery.includeUncertain ? ' checked' : '') + '> ' + esc(tr('searchUncertain')) + '</label>' +
+  '</div>';
+
+  searchQuery.groups.forEach((g, gi) => {
+    h += '<div class="sgrp" data-gi="' + gi + '">' +
+      '<div class="sgrp-hd">' +
+        '<div><b>' + esc(tr('searchGroupLabel', { n: gi + 1 })) + '</b> ' +
+          '<select data-gop="' + gi + '">' +
+            '<option value="and"' + (g.op === 'and' ? ' selected' : '') + '>' + esc(tr('searchOpAnd')) + '</option>' +
+            '<option value="or"' + (g.op === 'or' ? ' selected' : '') + '>' + esc(tr('searchOpOr')) + '</option>' +
+          '</select></div>' +
+        '<div>' +
+          '<button type="button" data-sact="addCond" data-gi="' + gi + '">' + esc(tr('searchAddCond')) + '</button> ' +
+          (searchQuery.groups.length > 1 ? '<button type="button" data-sact="delGrp" data-gi="' + gi + '" title="' + esc(tr('searchGroupRemove')) + '">✕</button>' : '') +
+        '</div>' +
+      '</div>';
+
+    g.conds.forEach((c, ci) => {
+      const kind = searchFieldKind(c.field);
+      h += '<div class="scond" data-gi="' + gi + '" data-ci="' + ci + '">' +
+        '<label class="snot"><input type="checkbox" data-cprop="not"' + (c.not ? ' checked' : '') + '> ' + esc(tr('searchNot')) + '</label>' +
+        '<select data-cprop="field">' +
+          SEARCH_FIELDS.map(f => '<option value="' + f.id + '"' + (c.field === f.id ? ' selected' : '') + '>' + esc(tr(f.key)) + '</option>').join('') +
+        '</select>';
+
+      if (kind === 'date') {
+        h += '<select data-cprop="type">' +
+          '<option value="range"' + (c.type === 'range' ? ' selected' : '') + '>' + esc(tr('searchOpRange')) + '</option>' +
+          '<option value="year"' + (c.type === 'year' ? ' selected' : '') + '>' + esc(tr('searchOpYear')) + '</option>' +
+          '<option value="exact"' + (c.type === 'exact' ? ' selected' : '') + '>' + esc(tr('searchOpExact')) + '</option>' +
+        '</select>';
+        if (c.type === 'range') {
+          h += '<input type="text" class="syr" data-cprop="from" placeholder="' + esc(tr('searchFrom')) + '" value="' + esc(c.from || '') + '">' +
+               '<span>–</span>' +
+               '<input type="text" class="syr" data-cprop="to" placeholder="' + esc(tr('searchTo')) + '" value="' + esc(c.to || '') + '">';
+        } else {
+          h += '<input type="text" data-cprop="value" placeholder="' + esc(c.type === 'year' ? '1850' : '12.03.1850') + '" value="' + esc(c.value || '') + '">';
+        }
+      } else if (kind === 'sex') {
+        h += '<span>' + esc(tr('searchOpIs')) + '</span>' +
+          '<select data-cprop="value">' +
+            '<option value="M"' + (c.value === 'M' ? ' selected' : '') + '>' + esc(tr('searchSexM')) + '</option>' +
+            '<option value="F"' + (c.value === 'F' ? ' selected' : '') + '>' + esc(tr('searchSexF')) + '</option>' +
+            '<option value="U"' + (c.value === 'U' ? ' selected' : '') + '>' + esc(tr('searchSexU')) + '</option>' +
+          '</select>';
+      } else if (kind === 'immi') {
+        h += '<input type="text" data-cprop="value" placeholder="Argentina" value="' + esc(c.value || '') + '">' +
+             '<input type="text" class="syr" data-cprop="from" placeholder="' + esc(tr('searchFrom')) + '" value="' + esc(c.from || '') + '">' +
+             '<span>–</span>' +
+             '<input type="text" class="syr" data-cprop="to" placeholder="' + esc(tr('searchTo')) + '" value="' + esc(c.to || '') + '">' +
+             '<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;"><input type="checkbox" data-cprop="inferred"' + (c.inferred ? ' checked' : '') + '> ' + esc(tr('searchInferred')) + '</label>';
+      } else {
+        h += '<span>' + esc(tr('searchOpContains')) + '</span>' +
+             '<input type="text" data-cprop="value" value="' + esc(c.value || '') + '">';
+      }
+
+      if (g.conds.length > 1) {
+        h += '<button type="button" data-sact="delCond" data-gi="' + gi + '" data-ci="' + ci + '">✕</button>';
+      }
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+
+  h += '<div class="sacts">' +
+    '<button type="button" data-sact="addGrp">' + esc(tr('searchAddGroup')) + '</button>' +
+    '<button type="button" class="on" data-sact="run">' + esc(tr('searchRun')) + '</button>' +
+    '<button type="button" data-sact="reset">' + esc(tr('searchReset')) + '</button>' +
+  '</div>';
+
+  if (searchHasRun) {
+    const sorted = searchResults.slice().sort((a, b) => {
+      if (searchSort === 'birth') {
+        const ya = a.p.by !== null ? a.p.by : 999999;
+        const yb = b.p.by !== null ? b.p.by : 999999;
+        return (ya - yb) || a.p.nameKey.localeCompare(b.p.nameKey);
+      }
+      return a.p.nameKey.localeCompare(b.p.nameKey);
+    });
+    const cntLbl = sorted.length === 1 ? tr('searchFoundOne') : sorted.length === 0 ? tr('searchNone') : tr('searchFound', { n: sorted.length });
+    h += '<div class="srbar"><span><b>' + esc(cntLbl) + '</b></span>' +
+      (sorted.length > 1
+        ? '<label>' + esc(tr('searchSortLabel')) + ' <select id="sSortSel">' +
+            '<option value="name"' + (searchSort === 'name' ? ' selected' : '') + '>' + esc(tr('searchSortName')) + '</option>' +
+            '<option value="birth"' + (searchSort === 'birth' ? ' selected' : '') + '>' + esc(tr('searchSortBirth')) + '</option>' +
+          '</select></label>'
+        : '') +
+    '</div>';
+
+    const slice = sorted.slice(0, searchShown);
+    for (const r of slice) {
+      const lt = lifeText(r.p);
+      h += '<div class="sres" data-i="' + r.p.idx + '">' +
+        '<div><span class="sres-nm">' + esc(fullName(r.p)) + '</span>' + (lt ? '<span class="sres-dt">(' + esc(lt) + ')</span>' : '') + '</div>' +
+        (r.reasons && r.reasons.length ? '<div class="sres-why">' + esc(r.reasons.join(' · ')) + '</div>' : '') +
+      '</div>';
+    }
+    if (sorted.length > slice.length) {
+      h += '<div class="smore"><button type="button" data-sact="more">' + esc(tr('searchMore', { n: sorted.length - slice.length })) + '</button></div>';
+    }
+  }
+
+  h += '</div>';
+  el.innerHTML = h;
+  el.style.display = 'block';
+}
+
+function executeSearch() {
+  if (!D) return;
+  searchResults = typeof runSearch === 'function' ? runSearch(D.people, searchQuery) : [];
+  searchHasRun = true;
+  searchShown = 200;
+  renderSearchModal();
+}
+
+function openSearchModal() {
+  if (!D) { setStat(tr('needGedcom')); return; }
+  renderSearchModal();
+}
+
+$('searchBtn').addEventListener('click', openSearchModal);
+$('mSearchBtn').addEventListener('click', () => { closeMobileDrawer(); openSearchModal(); });
+
+$('searchModal').addEventListener('input', e => {
+  const t = e.target;
+  const row = t.closest ? t.closest('.scond') : null;
+  if (!row || !t.dataset.cprop) return;
+  const g = searchQuery.groups[+row.dataset.gi];
+  const c = g && g.conds[+row.dataset.ci];
+  if (!c) return;
+  if (t.type === 'checkbox') c[t.dataset.cprop] = t.checked;
+  else c[t.dataset.cprop] = t.value;
+});
+
+$('searchModal').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+    e.preventDefault();
+    executeSearch();
+  }
+});
+
+$('searchModal').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'sTopOp') { searchQuery.op = t.value; return; }
+  if (t.id === 'sUncertain') { searchQuery.includeUncertain = t.checked; return; }
+  if (t.id === 'sSortSel') { searchSort = t.value; renderSearchModal(); return; }
+  if (t.dataset.gop !== undefined) { searchQuery.groups[+t.dataset.gop].op = t.value; return; }
+  const row = t.closest ? t.closest('.scond') : null;
+  if (!row || !t.dataset.cprop) return;
+  const g = searchQuery.groups[+row.dataset.gi];
+  const c = g && g.conds[+row.dataset.ci];
+  if (!c) return;
+  const prop = t.dataset.cprop;
+  if (prop === 'field') {
+    c.field = t.value;
+    const kind = searchFieldKind(c.field);
+    if (kind === 'date') { c.type = 'range'; c.value = ''; c.from = ''; c.to = ''; }
+    else if (kind === 'sex') { c.type = 'is'; c.value = 'M'; c.from = ''; c.to = ''; }
+    else if (kind === 'immi') { c.type = 'immi'; c.value = ''; c.from = ''; c.to = ''; c.inferred = false; }
+    else { c.type = 'contains'; c.value = ''; c.from = ''; c.to = ''; }
+    renderSearchModal();
+  } else if (prop === 'type') {
+    c.type = t.value;
+    renderSearchModal();
+  } else if (t.type === 'checkbox') {
+    c[prop] = t.checked;
+  } else {
+    c[prop] = t.value;
+  }
+});
+
+$('searchModal').addEventListener('click', e => {
+  const res = e.target.closest ? e.target.closest('.sres[data-i]') : null;
+  if (res) {
+    $('searchModal').style.display = 'none';
+    if (relVisible()) relHideView();
+    selectPerson(D.people[+res.dataset.i], true);
+    return;
+  }
+  const bt = e.target.closest ? e.target.closest('button[data-sact]') : null;
+  if (!bt) return;
+  const act = bt.dataset.sact;
+  if (act === 'close') { $('searchModal').style.display = 'none'; }
+  else if (act === 'addCond') {
+    searchQuery.groups[+bt.dataset.gi].conds.push({ field: 'anyName', type: 'contains', value: '', from: '', to: '', not: false, inferred: false });
+    renderSearchModal();
+  } else if (act === 'delCond') {
+    const g = searchQuery.groups[+bt.dataset.gi];
+    if (g.conds.length > 1) { g.conds.splice(+bt.dataset.ci, 1); renderSearchModal(); }
+  } else if (act === 'addGrp') {
+    searchQuery.groups.push({ op: 'and', conds: [{ field: 'anyName', type: 'contains', value: '', from: '', to: '', not: false, inferred: false }] });
+    renderSearchModal();
+  } else if (act === 'delGrp') {
+    if (searchQuery.groups.length > 1) { searchQuery.groups.splice(+bt.dataset.gi, 1); renderSearchModal(); }
+  } else if (act === 'run') {
+    executeSearch();
+  } else if (act === 'reset') {
+    searchQuery = defaultSearchQuery();
+    searchResults = [];
+    searchHasRun = false;
+    searchShown = 200;
+    renderSearchModal();
+  } else if (act === 'more') {
+    searchShown += 200;
+    renderSearchModal();
+  }
+});
+
 $('globalStatsBtn').addEventListener('click', openGlobalStats);
 $('mGlobalStatsBtn').addEventListener('click', () => { closeMobileDrawer(); openGlobalStats(); });
 
@@ -4696,6 +4984,8 @@ function hideOpenButtons() {
 }
 
 function applyData(L, isInitial) {
+  if (typeof clearSearchCache === 'function' && D) clearSearchCache(D.people);
+  searchResults = []; searchShown = 200;
   D = L; hover = null; sel = null; tags = null; counts = { a: 0, d: 0 }; cfilter = null; cMatches = []; cMatchIdx = 0;
   const nPhotos = assignPhotos(D.people);
   cinfo = assignCountries(D.people, aliases);
@@ -4771,6 +5061,10 @@ function applyLanguage(newLang) {
   $('dupBtn').title = tr('dupBtnTitle');
   $('mDupBtn').textContent = tr('dupBtn');
   $('mDupBtn').title = tr('dupBtnTitle');
+  $('searchBtn').textContent = tr('searchBtn');
+  $('searchBtn').title = tr('searchBtnTitle');
+  $('mSearchBtn').textContent = tr('searchBtn');
+  $('mSearchBtn').title = tr('searchBtnTitle');
   $('plausBtn').textContent = tr('plausBtn');
   $('plausBtn').title = tr('plausBtnTitle');
   $('mPlausBtn').textContent = tr('plausBtn');
@@ -4841,6 +5135,7 @@ function applyLanguage(newLang) {
     showInfo();
     if ($('statsModal').style.display === 'block') renderStatsModal();
     if ($('dupModal').style.display === 'block') renderDupModal();
+    if ($('searchModal').style.display === 'block') renderSearchModal();
     if ($('plausModal').style.display === 'block') { plausIssues = runPlausibilityCheck(); renderPlausModal(); }
     if ($('unmatched').style.display === 'block') openUnmatched();
     if (relVisible()) {

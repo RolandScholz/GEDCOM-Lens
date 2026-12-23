@@ -8,6 +8,7 @@ All files should be placed in the same directory:
 
 * **`gedcom-lens.html`** *(required)* – The main application (UI, layout computation, and rendering logic). Can be opened directly by double-clicking in your browser.
 * **`i18n.js`** *(required)* – Translation and localization strings for the user interface. Loaded by `gedcom-lens.html` and automatically included when bundling with `bundle_family_tree.py`.
+* **`search.js`** *(required)* – Advanced person search logic (date parsing, immigration matching, and query evaluation). Loaded by `gedcom-lens.html` and automatically included when bundling with `bundle_family_tree.py`.
 * **`family_tree.js`** *(recommended)* – The family tree data.
   * If a **`family_tree.js`** is present in the folder, the family tree loads automatically on startup and the "Open GEDCOM" buttons are hidden.
   * Alternatively, when served via a local web server, the app automatically looks for **`family_tree.ged`**, or you can select any `.ged` file manually via the Open button or drag & drop.
@@ -40,7 +41,7 @@ After editing `mycountries.js` (or `countries.js`), click **"Reload table"** in 
 
 ## Tools
 
-* `bundle_family_tree.py`: Bundles `gedcom-lens.html`, `i18n.js`, `family_tree.js`, `countries.js`, optional `mycountries.js`, `Photos/photos.js`, and all photos into a single standalone HTML file (`gedcom-lens_complete.html`). Useful for easily sharing the family tree viewer.
+* `bundle_family_tree.py`: Bundles `gedcom-lens.html`, `i18n.js`, `search.js`, `family_tree.js`, `countries.js`, optional `mycountries.js`, `Photos/photos.js`, and all photos into a single standalone HTML file (`gedcom-lens_complete.html`). Useful for easily sharing the family tree viewer.
 * `download_photos.py`: Extracts all photo links from a GEDCOM file and downloads them into the `Photos` subdirectory.
 * `ged_to_js.py`: Converts a GEDCOM file (`family_tree.ged`) into a JS file (`family_tree.js`) that can be loaded directly by `gedcom-lens.html`.
 
