@@ -1,0 +1,13 @@
+# Personal data & local overrides
+mycountries.js
+family_tree.ged
+family_tree.js
+Photos/
+
+# Generated standalone bundle & local backups
+gedcom-lens_complete.html
+bak/
+
+# Python cache
+__pycache__/
+*.pyc
