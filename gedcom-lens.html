@@ -45,7 +45,7 @@
   #results small { color: #777; }
   label.chk { display: flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
   #stat { margin-left: auto; color: #666; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
-  #colorMode, #langSel { font: inherit; padding: 0 8px; border: 1px solid #b9b3a6; border-radius: 6px; background: #faf8f3; cursor: pointer; }
+  #colorMode, #themeSel, #langSel { font: inherit; padding: 0 8px; border: 1px solid #b9b3a6; border-radius: 6px; background: #faf8f3; cursor: pointer; }
   #legend { position: fixed; left: 12px; bottom: 12px; width: 290px; max-height: 55vh; overflow: auto; background: #fff;
     border: 1px solid #c9c3b5; border-radius: 10px; padding: 8px 0; display: none; font-size: 13px; z-index: 12;
     box-shadow: 0 4px 14px rgba(0,0,0,.14); }
@@ -257,7 +257,7 @@
     :root { --bar: 52px; }
     #bar { gap: 6px; padding: 0 8px; }
     /* Hide desktop header items; use compact mobile bar + menu instead */
-    #btnOpen, #zin, #zout, #bar .dd, #colorMode, #langSel, #stat { display: none !important; }
+    #btnOpen, #zin, #zout, #bar .dd, #colorMode, #themeSel, #langSel, #stat { display: none !important; }
     #menuBtn { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 38px; padding: 0 10px; font-size: 16px; flex: none; }
     #sw { flex: 1; min-width: 0; max-width: none; }
     #q { width: 100%; height: 38px; font-size: 16px; } /* >=16px prevents unwanted iOS auto-zoom */
@@ -310,6 +310,10 @@
   /* Themes: light (default) & dark (browser preference) */
   :root {
     color-scheme: light dark;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root {
     --bg: #f4f1ea;
     --fg: #222;
     --surface: #fff;
@@ -326,8 +330,8 @@
     --accent-nav: #f1f6fc;
     --accent-nav-border: #d5e2f2;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
+  /* Dark theme overrides (active when html[data-theme="dark"]) */
+    :root[data-theme="dark"] {
       --bg: #181a1b;
       --fg: #e8e6e3;
       --surface: #222527;
@@ -344,63 +348,61 @@
       --accent-nav: #1e2d3b;
       --accent-nav-border: #334c66;
     }
-    html, body { background: var(--bg); color: var(--fg); }
-    #bar { background: var(--surface); border-bottom-color: var(--border-soft); }
-    button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
-    button:hover { background: var(--surface-hover); }
-    button.on { background: #2f5d8a; color: #fff; border-color: #3f75aa; }
-    #q, #rel .rw input, #colorMode, #langSel, #dupModal .dopts select, #dupModal .dopts input[type="number"], #searchModal select, #searchModal input[type="text"], #searchModal input[type="number"] {
+    html[data-theme="dark"], html[data-theme="dark"] body { background: var(--bg); color: var(--fg); }
+    html[data-theme="dark"] #bar { background: var(--surface); border-bottom-color: var(--border-soft); }
+    html[data-theme="dark"] button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
+    html[data-theme="dark"] button:hover { background: var(--surface-hover); }
+    html[data-theme="dark"] button.on { background: #2f5d8a; color: #fff; border-color: #3f75aa; }
+    html[data-theme="dark"] #q, html[data-theme="dark"] #rel .rw input, html[data-theme="dark"] #colorMode, html[data-theme="dark"] #themeSel, html[data-theme="dark"] #mThemeSel, html[data-theme="dark"] #mColorMode, html[data-theme="dark"] #mLangSel, html[data-theme="dark"] #langSel, html[data-theme="dark"] #dupModal .dopts select, html[data-theme="dark"] #dupModal .dopts input[type="number"], html[data-theme="dark"] #searchModal select, html[data-theme="dark"] #searchModal input[type="text"], html[data-theme="dark"] #searchModal input[type="number"] {
       background: var(--surface-alt); color: var(--fg); border-color: var(--border);
     }
-    #results, #legend, #unmatched, #statsModal, #dupModal, #plausModal, #searchModal, #rel, #famBar, #info, #focusChip, #mini, #mobileDrawer, .dd-menu {
+    html[data-theme="dark"] #results, html[data-theme="dark"] #legend, html[data-theme="dark"] #unmatched, html[data-theme="dark"] #statsModal, html[data-theme="dark"] #dupModal, html[data-theme="dark"] #plausModal, html[data-theme="dark"] #searchModal, html[data-theme="dark"] #rel, html[data-theme="dark"] #famBar, html[data-theme="dark"] #info, html[data-theme="dark"] #focusChip, html[data-theme="dark"] #mini, html[data-theme="dark"] #mobileDrawer, html[data-theme="dark"] .dd-menu {
       background: var(--surface); color: var(--fg); border-color: var(--border-mid);
     }
-    .dd.open .dd-btn { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
-    .dd-menu button { background: transparent; color: var(--fg); border-color: transparent; }
-    .dd-menu button:hover, .dd-menu label.chk:hover { background: var(--accent-bg); }
-    .dd-menu button.on { background: #2f5d8a; color: #fff; }
-    .dd-sep { background: var(--border-soft); }
-    #relView { background: var(--bg); }
-    #results div, #unmatched .um, #rel .rl div { border-bottom-color: var(--border-line); }
-    #results div.act, #results div:hover, #unmatched .um:hover, #rel .rl div.act, #rel .rl div:hover, #searchModal .sres:hover {
+    html[data-theme="dark"] .dd.open .dd-btn { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+    html[data-theme="dark"] .dd-menu button { background: transparent; color: var(--fg); border-color: transparent; }
+    html[data-theme="dark"] .dd-menu button:hover, html[data-theme="dark"] .dd-menu label.chk:hover { background: var(--accent-bg); }
+    html[data-theme="dark"] .dd-menu button.on { background: #2f5d8a; color: #fff; }
+    html[data-theme="dark"] .dd-sep { background: var(--border-soft); }
+    html[data-theme="dark"] #relView { background: var(--bg); }
+    html[data-theme="dark"] #results div, html[data-theme="dark"] #unmatched .um, html[data-theme="dark"] #rel .rl div { border-bottom-color: var(--border-line); }
+    html[data-theme="dark"] #results div.act, html[data-theme="dark"] #results div:hover, html[data-theme="dark"] #unmatched .um:hover, html[data-theme="dark"] #rel .rl div.act, html[data-theme="dark"] #rel .rl div:hover, html[data-theme="dark"] #searchModal .sres:hover {
       background: var(--accent-bg);
     }
-    #results .more, #results small, #rel .rl .more, #rel .rl small, #stat, #legend .hd, #legend .lg b,
-    #unmatched .note, #unmatched .um b, #rel .note, #rel .muted, #famBar .fs, #famBar .lg,
-    #plausModal .pitem.sel { background: var(--accent-bg); border-color: var(--accent); }
-    #plausModal .pitem-other { border-top-color: var(--border-soft); color: var(--muted-2); }
-    #info .muted, #hint, #mobileDrawer .mstat, #statsModal .bar-val, #statsModal .kpi span, #dupModal .dsum, #dupModal .dcl-why, #plausModal .psum, #plausModal .pmsg, #searchModal .srbar, #searchModal .sres-dt, #searchModal .sres-why {
+    html[data-theme="dark"] #results .more, html[data-theme="dark"] #results small, html[data-theme="dark"] #rel .rl .more, html[data-theme="dark"] #rel .rl small, html[data-theme="dark"] #stat, html[data-theme="dark"] #legend .hd, html[data-theme="dark"] #legend .lg b, html[data-theme="dark"] #unmatched .note, html[data-theme="dark"] #unmatched .um b, html[data-theme="dark"] #rel .note, html[data-theme="dark"] #rel .muted, html[data-theme="dark"] #famBar .fs, html[data-theme="dark"] #famBar .lg, html[data-theme="dark"] #plausModal .pitem.sel { background: var(--accent-bg); border-color: var(--accent); }
+    html[data-theme="dark"] #plausModal .pitem-other { border-top-color: var(--border-soft); color: var(--muted-2); }
+    html[data-theme="dark"] #info .muted, html[data-theme="dark"] #hint, html[data-theme="dark"] #mobileDrawer .mstat, html[data-theme="dark"] #statsModal .bar-val, html[data-theme="dark"] #statsModal .kpi span, html[data-theme="dark"] #dupModal .dsum, html[data-theme="dark"] #dupModal .dcl-why, html[data-theme="dark"] #plausModal .psum, html[data-theme="dark"] #plausModal .pmsg, html[data-theme="dark"] #searchModal .srbar, html[data-theme="dark"] #searchModal .sres-dt, html[data-theme="dark"] #searchModal .sres-why {
       color: var(--muted);
     }
-    #legend .cnav, #rel .relslot.act {
+    html[data-theme="dark"] #legend .cnav, html[data-theme="dark"] #rel .relslot.act {
       background: var(--accent-nav); border-color: var(--accent-nav-border);
     }
-    #legend .cnav span, #legend a, #statsModal a, #dupModal .dcl-mem a, #plausModal .pitem-hd a, #searchModal .sres-nm, #info a { color: var(--accent); }
-    #legend .cnav button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
-    #legend .cnav button:hover, #legend .lg:hover, #legend .lg.on { background: var(--accent-bg); }
-    #unmatched .hd, #statsModal .hd, #dupModal .hd, #plausModal .hd, #searchModal .hd, #searchModal .sgrp, #statsModal .kpi, #dupModal .dopts, #dupModal .dcl, #plausModal .pitem {
+    html[data-theme="dark"] #legend .cnav span, html[data-theme="dark"] #legend a, html[data-theme="dark"] #statsModal a, html[data-theme="dark"] #dupModal .dcl-mem a, html[data-theme="dark"] #plausModal .pitem-hd a, html[data-theme="dark"] #searchModal .sres-nm, html[data-theme="dark"] #info a { color: var(--accent); }
+    html[data-theme="dark"] #legend .cnav button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
+    html[data-theme="dark"] #legend .cnav button:hover, html[data-theme="dark"] #legend .lg:hover, html[data-theme="dark"] #legend .lg.on { background: var(--accent-bg); }
+    html[data-theme="dark"] #unmatched .hd, html[data-theme="dark"] #statsModal .hd, html[data-theme="dark"] #dupModal .hd, html[data-theme="dark"] #plausModal .hd, html[data-theme="dark"] #searchModal .hd, html[data-theme="dark"] #searchModal .sgrp, html[data-theme="dark"] #statsModal .kpi, html[data-theme="dark"] #dupModal .dopts, html[data-theme="dark"] #dupModal .dcl, html[data-theme="dark"] #plausModal .pitem {
       background: var(--surface-alt); border-color: var(--border-soft);
     }
-    #statsModal h4, #statsModal .kv, #info .nb, #relText, #mobileDrawer .mstat {
+    html[data-theme="dark"] #statsModal h4, html[data-theme="dark"] #statsModal .kv, html[data-theme="dark"] #info .nb, html[data-theme="dark"] #relText, html[data-theme="dark"] #mobileDrawer .mstat {
       border-color: var(--border-soft);
     }
-    #statsModal .bar-trk { background: #33383b; }
-    #statsModal .kpi b { color: var(--accent); }
-    #dupModal .dcl-hd b { color: var(--fg); }
-    #dupModal .dcl-tag { background: #33383b; color: var(--muted-2); }
-    #dupModal .dcl-tag.exact { background: #1f472c; color: #9be0b0; }
-    #dupModal .dcl-tag.fuzzy { background: #4a3812; color: #ffd98a; }
-    #dupReasons { background: #382f1b !important; border-color: #6b5629 !important; color: #f2dfb3 !important; }
-    #rel label, #info .nb { color: var(--muted-2); }
-    #rel .rl { background: var(--surface); border-color: var(--border); }
-    #focusChip #fcName { color: #f0c05a; }
-    #focusChip button.end { background: #4a2321; border-color: #7d3c39; color: #ffb3ae; }
-    #info details.srcs summary, #statsModal h4, #info h4 { color: var(--muted); }
-    #info .idline { color: #8c867d; }
-    #famBar .lg i { background: var(--surface); }
-    #toast { background: #2d3235; color: #f2f0ed; }
-    #tip { background: #111314; color: #f2f0ed; border: 1px solid var(--border); }
-  }
+    html[data-theme="dark"] #statsModal .bar-trk { background: #33383b; }
+    html[data-theme="dark"] #statsModal .kpi b { color: var(--accent); }
+    html[data-theme="dark"] #dupModal .dcl-hd b { color: var(--fg); }
+    html[data-theme="dark"] #dupModal .dcl-tag { background: #33383b; color: var(--muted-2); }
+    html[data-theme="dark"] #dupModal .dcl-tag.exact { background: #1f472c; color: #9be0b0; }
+    html[data-theme="dark"] #dupModal .dcl-tag.fuzzy { background: #4a3812; color: #ffd98a; }
+    html[data-theme="dark"] #dupReasons { background: #382f1b !important; border-color: #6b5629 !important; color: #f2dfb3 !important; }
+    html[data-theme="dark"] #rel label, html[data-theme="dark"] #info .nb { color: var(--muted-2); }
+    html[data-theme="dark"] #rel .rl { background: var(--surface); border-color: var(--border); }
+    html[data-theme="dark"] #focusChip #fcName { color: #f0c05a; }
+    html[data-theme="dark"] #focusChip button.end { background: #4a2321; border-color: #7d3c39; color: #ffb3ae; }
+    html[data-theme="dark"] #info details.srcs summary, html[data-theme="dark"] #statsModal h4, html[data-theme="dark"] #info h4 { color: var(--muted); }
+    html[data-theme="dark"] #info .idline { color: #8c867d; }
+    html[data-theme="dark"] #famBar .lg i { background: var(--surface); }
+    html[data-theme="dark"] #toast { background: #2d3235; color: #f2f0ed; }
+    html[data-theme="dark"] #tip { background: #111314; color: #f2f0ed; border: 1px solid var(--border); }
+  
 </style>
 </head>
 <body>
@@ -439,6 +441,11 @@
     <option value="country">Color: Birth country</option>
     <option value="surname">Color: Surname</option>
   </select>
+  <select id="themeSel" title="Color theme (Auto, Light, Dark)">
+    <option value="auto">Auto</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
   <select id="langSel" title="Language / Sprache / Idioma">
     <option value="de">DE</option>
     <option value="en">EN</option>
@@ -463,6 +470,11 @@
       <option value="sex">Color: Gender</option>
       <option value="country">Color: Birth country</option>
       <option value="surname">Color: Surname</option>
+    </select>
+    <select id="mThemeSel" title="Color theme (Auto, Light, Dark)">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
     </select>
     <select id="mLangSel" title="Language / Sprache / Idioma">
       <option value="de">Deutsch</option>
@@ -1890,9 +1902,34 @@ function buildDupConnLayout(members) {
  * ------------------------------------------------------------------ */
 
 const DARK_MQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-const isDark = () => !!(DARK_MQ && DARK_MQ.matches);
+let themePref = 'auto';
+try {
+  const savedTheme = localStorage.getItem('familyTreeTheme');
+  if (savedTheme === 'auto' || savedTheme === 'light' || savedTheme === 'dark') themePref = savedTheme;
+} catch (e) {}
+const isDark = () => themePref === 'dark' || (themePref === 'auto' && !!(DARK_MQ && DARK_MQ.matches));
+function applyTheme(newTheme) {
+  if (newTheme === 'auto' || newTheme === 'light' || newTheme === 'dark') themePref = newTheme;
+  try { localStorage.setItem('familyTreeTheme', themePref); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', isDark() ? 'dark' : 'light');
+  const ts = document.getElementById('themeSel');
+  const mts = document.getElementById('mThemeSel');
+  if (ts) ts.value = themePref;
+  if (mts) mts.value = themePref;
+  if (typeof D !== 'undefined' && D) buildMini();
+  if (typeof redraw === 'function') redraw();
+  if (typeof relRedraw === 'function') relRedraw();
+}
+document.documentElement.setAttribute('data-theme', isDark() ? 'dark' : 'light');
 if (DARK_MQ) {
-  const onThemeChange = () => { if (D) buildMini(); redraw(); relRedraw(); };
+  const onThemeChange = () => {
+    if (themePref === 'auto') {
+      document.documentElement.setAttribute('data-theme', isDark() ? 'dark' : 'light');
+      if (D) buildMini();
+      redraw();
+      relRedraw();
+    }
+  };
   if (DARK_MQ.addEventListener) DARK_MQ.addEventListener('change', onThemeChange);
   else if (DARK_MQ.addListener) DARK_MQ.addListener(onThemeChange);
 }
@@ -5122,6 +5159,15 @@ function applyLanguage(newLang) {
   $('mColorMode').options[1].textContent = tr('colorCountry');
   if ($('mColorMode').options[2]) $('mColorMode').options[2].textContent = tr('colorSurname');
 
+  $('themeSel').title = tr('themeTitle');
+  $('themeSel').options[0].textContent = tr('themeAuto');
+  $('themeSel').options[1].textContent = tr('themeLight');
+  $('themeSel').options[2].textContent = tr('themeDark');
+  $('mThemeSel').title = tr('themeTitle');
+  $('mThemeSel').options[0].textContent = tr('themeAuto');
+  $('mThemeSel').options[1].textContent = tr('themeLight');
+  $('mThemeSel').options[2].textContent = tr('themeDark');
+
   // Initial Hint & Chips
   $('hint').innerHTML = tr('hintMain');
   $('focusChip').querySelector('button[data-act="info"]').textContent = tr('infoBtn');
@@ -5187,6 +5233,9 @@ function applyLanguage(newLang) {
   }
 }
 
+$('themeSel').addEventListener('change', e => applyTheme(e.target.value));
+$('mThemeSel').addEventListener('change', e => { applyTheme(e.target.value); closeMobileDrawer(); });
+applyTheme(themePref);
 $('langSel').addEventListener('change', e => applyLanguage(e.target.value));
 $('mLangSel').addEventListener('change', e => { applyLanguage(e.target.value); closeMobileDrawer(); });
 let savedLang = null;

@@ -361,6 +361,10 @@ const I18N = {
     searchFieldAnyField: 'Beliebiges Feld',
     searchFieldSex: 'Geschlecht',
     searchFieldImmigration: 'Eingewandert nach',
+    themeTitle: 'Farbschema (Auto, Hell, Dunkel)',
+    themeAuto: 'Auto',
+    themeLight: 'Hell',
+    themeDark: 'Dunkel',
     causeWord: 'Ursache: '
   },
   en: {
@@ -701,6 +705,10 @@ const I18N = {
     searchFieldAnyField: 'Any field',
     searchFieldSex: 'Sex',
     searchFieldImmigration: 'Immigrated into',
+    themeTitle: 'Color theme (Auto, Light, Dark)',
+    themeAuto: 'Auto',
+    themeLight: 'Light',
+    themeDark: 'Dark',
     causeWord: 'cause: '
   },
   es: {
@@ -1041,6 +1049,10 @@ const I18N = {
     searchFieldAnyField: 'Cualquier campo',
     searchFieldSex: 'Sexo',
     searchFieldImmigration: 'Inmigrado a',
+    themeTitle: 'Tema de color (Auto, Claro, Oscuro)',
+    themeAuto: 'Auto',
+    themeLight: 'Claro',
+    themeDark: 'Oscuro',
     causeWord: 'causa: '
   }
 };
