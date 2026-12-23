@@ -1,6 +1,44 @@
 # GEDCOM Lens
 
-An interactive, browser-based GEDCOM viewer for family trees. The application runs completely locally in the browser (no server or upload required), works on desktop computers as well as smartphones/tablets, and includes features such as person search, focus view (ancestors/descendants), relationship calculation, duplicate detection, plausibility checks, and color-coding by country of birth or surname.
+An interactive, browser-based GEDCOM viewer for family trees. The application runs completely locally in the browser (no server or upload required), works seamlessly on desktop computers as well as smartphones and tablets, and combines fast canvas rendering with powerful genealogy analysis tools.
+
+![GEDCOM Lens Screenshot](screenshot.png)
+
+## Features
+
+### Interactive Family Tree & Navigation
+* **100% Local & Private:** Reads `.ged`, `.gedcom`, or `.txt` files directly in your browser (supports UTF-8, UTF-16 LE/BE, Windows-1252, and automatic mojibake repair). Nothing is ever uploaded.
+* **Smooth Pan & Zoom:** Mouse wheel zooming, click-and-drag panning, touch pinch-to-zoom, and full keyboard navigation (`Arrow` keys, `Shift` for fast pan, `+`/`-`/`PageUp`/`PageDown`, `Home` to fit all, `Esc` to close/clear).
+* **Minimap:** Interactive overview map in the corner on desktop that updates with the active view and filters; click or drag to jump instantly.
+* **Full Chart View:** Renders the entire connected tree with dedicated lane channels to minimize crossings, plus an optional **"Force 0 crossings"** mode that introduces reference duplicate cards (`↪`).
+* **Ancestors & Descendants View:** Focused lineage chart centered on any person with toggles for **siblings of ancestors** and **own siblings**, a **Previous person** history button, and click-to-rebuild navigation.
+* **Responsive Mobile UI:** Compact top bar, collapsible drawer menu, bottom-sheet person info panel, and focus chip tailored for smartphones and tablets.
+* **Themes & Multi-Language:** Supports **Auto**, **Light**, and **Dark** themes (follows system preference by default) and switches live between **German (DE)**, **English (EN)**, and **Spanish (ES)**.
+
+### Person Details & Focus Mode
+* **Rich Info Panel:** Displays full names (including married names, nicknames, and aliases), birth/baptism/death/burial events, occupation, facts, physical descriptions, residences, census entries, marriages/divorces, clickable URLs in notes, and collapsible source citations with the GEDCOM ID.
+* **Portrait Photos:** Automatically loads and crops portraits from `Photos/` via `Photos/photos.js`.
+* **Focus Mode:** Highlight **Both**, **Ancestors**, or **Descendants** of the selected person, zoom directly to the highlighted subgraph, or enable **Focus only** to hide unrelated individuals and lines.
+* **Marriage & Anniversary Badges:** Shows marriage dates directly on spouse lines and highlights upcoming birthdays (`🎂`), death anniversaries (`🕯️`), and wedding anniversaries (`💍`) within the next 10 days on cards (and within the next 3 days in global statistics).
+
+### Search & Relationship Finder
+* **Quick Search:** Instant name search right in the header with keyboard selection and hit counts.
+* **Advanced Person Search:** Build multi-group **AND / OR / NOT** queries across names, birth/death/marriage dates (exact, year, or range), places, residences, occupation, religion, education, notes, sources, gender, immigration (including inferred), and more, with optional uncertain-match handling and sorting by name or birth year.
+* **Relationship Calculator:** Pick any two people (via search or tapping directly on the tree) to compute blood relationships, marriage links, shortest non-blood connection paths, generation distance, and **multiple relationship paths** (pedigree collapse), complete with an interactive path diagram.
+
+### Color-Coding & Legends
+* **Three Color Modes:** Color cards by **Gender**, **Birth country**, or **Surname** (handles compound surnames and particles).
+* **Interactive Legend:** Click any country or surname to highlight and cycle through matches (`◀` / `▶`) across the tree.
+* **Unmatched Place Assignment:** Assign unrecognized birthplaces to countries directly in the UI, save aliases in `localStorage`, export them for `mycountries.js`, and click **Reload table** to apply edits live.
+
+### Analysis & Data Quality
+* **Duplicate Detection:** Find potential duplicates using **Exact** or **Fuzzy** (Jaro-Winkler) matching with configurable year tolerance, name similarity threshold, gender check, birthplace check, and shared-relative bonus. View clusters as a comparison graph or inspect a **connection diagram** with automated hints explaining why duplicates may have occurred.
+* **Plausibility Check:** Audits the tree for errors, warnings, and info notices across four categories:
+  * **Dates:** Birth after death, extreme ages (>110 years), future dates, events before birth or after death, and marriages outside a partner's lifespan.
+  * **Family:** Children born before a parent's birth or after a parent's death (with posthumous allowance for fathers), and unusually young or old parents.
+  * **Names & Formatting:** Two-digit years, double spaces in names, and married names entered as maiden names.
+  * **Duplicates / Multiples:** Multiple birth, death, or marriage records for the same person or couple.
+* **Statistics (Global & Per-Person):** View overview KPIs (people, families, generations, photos, gender split, oldest/youngest born) and per-person breakdowns (blood relatives, ancestors, descendants, full/half siblings, pedigree collapse) along with country distribution bar charts, average/maximum lifespan, average children per parent, top 20 surnames, given names, birthplaces, and upcoming anniversaries.
 
 ## Required & Optional Files
 
@@ -14,7 +52,7 @@ All files should be placed in the same directory:
   * Alternatively, when served via a local web server, the app automatically looks for **`family_tree.ged`**, or you can select any `.ged` file manually via the Open button or drag & drop.
 * **`countries.js`** *(recommended)* – Standard mapping table (`window.COUNTRIES_TEXT`) to automatically match birthplaces to countries and color-code individuals accordingly.
 * **`mycountries.js`** *(optional, ignored by Git)* – Personal additions/overrides (`window.MY_COUNTRIES_TEXT`) that are **merged on top of `countries.js`**. Put only your own custom countries or regions here so you can update `countries.js` from the repository without merge conflicts.
-* **`Photos/` with `Photos/photos.js`** *(optional)* – Folder for portrait photos. The `photos.js` file (`window.FOTOS`) maps GEDCOM IDs to their respective image files and optional crop rectangles.
+* **`Photos/` with `Photos/photos.js`** *(optional)* – Folder for portrait photos. The `photos.js` file (`window.PHOTOS`) maps GEDCOM IDs to their respective image files and optional crop rectangles.
 
 ### Customizing Country Mappings (`mycountries.js`)
 
