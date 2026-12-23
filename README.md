@@ -12,6 +12,7 @@ An interactive, browser-based GEDCOM viewer for family trees. The application ru
 * **Minimap:** Interactive overview map in the corner on desktop that updates with the active view and filters; click or drag to jump instantly.
 * **Full Chart View:** Renders the entire connected tree with dedicated lane channels to minimize crossings, plus an optional **"Force 0 crossings"** mode that introduces reference duplicate cards (`↪`).
 * **Ancestors & Descendants View:** Focused lineage chart centered on any person with toggles for **siblings of ancestors** and **own siblings**, a **Previous person** history button, and click-to-rebuild navigation.
+* **Fan Chart View:** Visualizes an individual's ancestors as a radial semicircular fan chart spanning multiple generations, making it easy to spot lineage branches, missing ancestors, and birth-country or surname color patterns at a glance. Click any wedge to inspect that person.
 * **Responsive Mobile UI:** Compact top bar, collapsible drawer menu, bottom-sheet person info panel, and focus chip tailored for smartphones and tablets.
 * **Themes & Multi-Language:** Supports **Auto**, **Light**, and **Dark** themes (follows system preference by default) and switches live between **German (DE)**, **English (EN)**, and **Spanish (ES)**.
 
@@ -117,7 +118,7 @@ If you want a **single HTML file** that you can easily copy to a smartphone, sen
 
 * **Navigate:** Drag to pan, scroll (or pinch on touchscreens) to zoom, or use the `Arrow` keys and `+` / `-` / `Home`.
 * **Inspect a person:** Click or tap any box to open the info panel and highlight their ancestors and descendants.
-* **Explore views & analysis:** Use the **Views** menu (*Full Chart*, *Ancestors & Descendants*, *Relationship*), the **Search** button for advanced queries, and the **Analysis** menu (*Duplicates*, *Plausibility*, *Statistics*).
+* **Explore views & analysis:** Use the **Views** menu (*Full Chart*, *Ancestors & Descendants*, *Fan Chart*, *Relationship*), the **Search** button for advanced queries, and the **Analysis** menu (*Duplicates*, *Plausibility*, *Statistics*).
 * **Switch color, theme, or language:** Use the dropdowns in the top bar (or the `☰` menu on mobile) to change between Gender/Country/Surname coloring, Auto/Light/Dark themes, and DE/EN/ES.
 
 ## Tools
