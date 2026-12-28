@@ -429,6 +429,45 @@
     html[data-theme="dark"] #toast { background: #2d3235; color: #f2f0ed; }
     html[data-theme="dark"] #tip { background: #111314; color: #f2f0ed; border: 1px solid var(--border); }
   
+
+  #mapModal { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); width: min(1040px, 96vw); height: min(680px, calc(100vh - 76px));
+    display: none; flex-direction: column; background: #fff; border: 1px solid #b9b3a6; border-radius: 10px; z-index: 46;
+    box-shadow: 0 10px 32px rgba(0,0,0,.3); font-size: 13px; overflow: hidden; }
+  #mapModal .hd { padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex: none;
+    background: #faf8f3; border-bottom: 1px solid #ddd; font-size: 15px; }
+  #mapModal .mbar { padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; flex: none;
+    background: #faf8f3; border-bottom: 1px solid #e5e0d5; }
+  #mapModal .mbar button { padding: 4px 10px; font-size: 12.5px; }
+  #mapModal .mbar .mstats { margin-left: auto; font-size: 12px; color: #58534a; white-space: nowrap; }
+  #mapModal .mwrap { position: relative; flex: 1 1 auto; display: flex; min-height: 0; overflow: hidden; }
+  #mapCv { flex: 1 1 auto; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; background: #d9ecfa; }
+  #mapCv.drag { cursor: grabbing; }
+  #mapSide { width: 270px; flex: none; border-left: 1px solid #e5e0d5; background: #faf8f3; overflow: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  #mapSide h4 { margin: 0 0 4px; font-size: 13.5px; color: #1f5f9f; }
+  #mapSide .ms-item { padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #e5e0d5; cursor: pointer; font-size: 12.5px; }
+  #mapSide .ms-item:hover { background: #e6eefa; }
+  #mapSide .ms-item small { display: block; color: #6b665b; font-size: 11.5px; margin-top: 2px; }
+  #mapSide .ms-empty { color: #6b665b; font-size: 12.5px; padding: 6px 2px; }
+  #mapTip { position: absolute; pointer-events: none; background: #25221d; color: #fff; padding: 5px 9px; border-radius: 6px;
+    font-size: 12px; display: none; z-index: 5; max-width: 260px; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  #mapModal .mfoot { padding: 6px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; flex: none;
+    background: #faf8f3; border-top: 1px solid #e5e0d5; font-size: 12px; color: #58534a; }
+  @media (max-width: 820px) {
+    #mapModal .mwrap { flex-direction: column; }
+    #mapSide { width: 100%; height: 180px; border-left: 0; border-top: 1px solid #e5e0d5; }
+  }
+  html[data-theme="dark"] #mapModal { background: var(--surface); color: var(--fg); border-color: var(--border-mid); }
+  html[data-theme="dark"] #mapModal .hd, html[data-theme="dark"] #mapModal .mbar, html[data-theme="dark"] #mapModal .mfoot, html[data-theme="dark"] #mapSide {
+    background: var(--surface-alt); border-color: var(--border-soft); color: var(--fg);
+  }
+  html[data-theme="dark"] #mapCv { background: #162433; }
+  html[data-theme="dark"] #mapSide h4 { color: var(--accent); }
+  html[data-theme="dark"] #mapSide .ms-item { background: var(--surface); border-color: var(--border-soft); }
+  html[data-theme="dark"] #mapSide .ms-item:hover { background: var(--accent-bg); }
+  html[data-theme="dark"] #mapSide .ms-item small, html[data-theme="dark"] #mapSide .ms-empty, html[data-theme="dark"] #mapModal .mbar .mstats, html[data-theme="dark"] #mapModal .mfoot {
+    color: var(--muted);
+  }
+
 </style>
 </head>
 <body>
@@ -452,6 +491,7 @@
       <button type="button" id="fanBtn" title="Show ancestor fan chart of the selected person">Fan Chart</button>
       <button type="button" id="relBtn" title="Show relationship between two people">Relationship</button>
       <button type="button" id="listBtn" title="Show all people as a sortable list with photo and life dates">List View</button>
+      <button type="button" id="mapBtn" title="Visualize birth and death places on a world map">World Map</button>
       <div class="dd-sep"></div>
       <label class="chk"><input type="checkbox" id="onlyFocus"> Focus only</label>
     </div>
@@ -491,6 +531,7 @@
     <button id="mFanBtn">Fan Chart</button>
     <button id="mTreeBtn">Full Chart</button>
     <button id="mListBtn">List View</button>
+    <button id="mMapBtn">World Map</button>
     <button id="mDupBtn">Duplicates</button>
     <button id="mPlausBtn">Plausibility</button>
     <button id="mGlobalStatsBtn">Statistics</button>
@@ -529,6 +570,32 @@
 <div id="plausModal"></div>
 <div id="searchModal"></div>
 <div id="listModal"></div>
+<div id="mapModal">
+  <div class="hd">
+    <b id="mapModalTitle">World Map of Birth &amp; Death Places</b>
+    <button type="button" id="mapCloseBtn">✕</button>
+  </div>
+  <div class="mbar">
+    <button type="button" data-mmode="both" class="on" id="mapModeBothBtn">Both</button>
+    <button type="button" data-mmode="birth" id="mapModeBirthBtn">Birth places</button>
+    <button type="button" data-mmode="death" id="mapModeDeathBtn">Death places</button>
+    <span style="width:1px;height:20px;background:#ccc;margin:0 4px;"></span>
+    <button type="button" id="mapZinBtn" title="Zoom in">+</button>
+    <button type="button" id="mapZoutBtn" title="Zoom out">−</button>
+    <button type="button" id="mapResetBtn" title="Reset view">Reset</button>
+    <span class="mstats" id="mapStatsText"></span>
+  </div>
+  <div class="mwrap">
+    <canvas id="mapCv"></canvas>
+    <div id="mapTip"></div>
+    <div id="mapSide"><div class="ms-empty" id="mapSideEmpty">Click a country marker to view the people.</div></div>
+  </div>
+  <div class="mfoot">
+    <span id="mapLegendText">Blue = Birth · Red = Death · Purple = Both</span>
+    <span id="mapUnmatchedText"></span>
+  </div>
+</div>
+
 <div id="relView"><canvas id="rcv"></canvas>
   <div id="famBar">
     <div class="ft" id="famTitle"></div><div class="fs" id="famSub"></div>
@@ -587,6 +654,7 @@
 <script src="i18n.js"></script>
 <script src="search.js"></script>
 <script src="family_tree.js"></script>
+<script src="world.js"></script>
 <script>
 "use strict";
 
@@ -2934,6 +3002,7 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (relVisible()) relHideView();
     else if ($('searchModal').style.display === 'block') $('searchModal').style.display = 'none';
+    else if ($('mapModal').style.display === 'flex') $('mapModal').style.display = 'none';
     else if ($('listModal').style.display === 'flex') $('listModal').style.display = 'none';
     else if ($('plausModal').style.display === 'block') $('plausModal').style.display = 'none';
     else if ($('dupModal').style.display === 'block') $('dupModal').style.display = 'none';
@@ -4893,6 +4962,11 @@ function runPlausibilityCheck() {
       add('warn', 'dates', p, tr('plausAgeExtreme', { age: dDate.y - bDate.y, b: bDate.raw, d: dDate.raw }));
     }
 
+    // Living person born more than 120 years ago -> error
+    if (!p.death && bDate && (curYear - bDate.y) > 120) {
+      add('err', 'dates', p, tr('plausLivingOver120', { age: curYear - bDate.y, b: bDate.raw }));
+    }
+
     // 2. Check person events
     const tagCounts = {};
     for (const e of (p.det ? p.det.evs : [])) {
@@ -4908,7 +4982,7 @@ function runPlausibilityCheck() {
             add('err', 'dates', p, tr('plausDateFuture', { ev: lbl, date: ed.raw }));
           }
           // Event after death (burial/will/obituary allowed)
-          if (dDate && !['BURI', 'CREM', 'PROB', 'WILL', 'DEAT'].includes(e.tag) && e.type !== 'Obituary') {
+          if (dDate && !['BURI', 'CREM', 'PROB', 'WILL', 'DEAT'].includes(e.tag) && !/^Obituary/i.test(e.type || '') && !/^Obituary for/i.test(lbl || '')) {
             if (compareDates(ed, dDate) > 0) {
               add('err', 'dates', p, tr('plausEventAfterDeath', { ev: lbl, ed: ed.raw, d: dDate.raw }));
             }
@@ -5012,6 +5086,26 @@ function runPlausibilityCheck() {
       const mCnt = f.det.evs.filter(e => e.tag === 'MARR').length + (f.det.marr ? 1 : 0);
       if (mCnt > 1 && f.parents[0]) {
         add('warn', 'multi', f.parents[0], tr('plausMultiTag', { tag: trMap('evenTypes', 'MARR', 'Marriage'), n: mCnt }));
+      }
+    }
+  }
+
+  // 8. Children with different birth places -> info
+  for (const f of D.fams) {
+    if (!f.kids || f.kids.length < 2) continue;
+    const placeMap = new Map();
+    for (const c of f.kids) {
+      const bp = (c.bplace || '').trim();
+      if (!bp) continue;
+      const key = norm1(bp);
+      if (!placeMap.has(key)) placeMap.set(key, { label: bp, kids: [] });
+      placeMap.get(key).kids.push(fullName(c));
+    }
+    if (placeMap.size > 1) {
+      const places = [...placeMap.values()].map(x => x.label).join(', ');
+      const target = f.parents[0] || f.kids[0];
+      if (target) {
+        add('info', 'family', target, tr('plausDiffChildPlaces', { places }));
       }
     }
   }
@@ -5573,6 +5667,416 @@ $('listModal').addEventListener('click', e => {
   if (bt) $('listModal').style.display = 'none';
 });
 
+
+/* ---------- World Map of Birth & Death Places (respects mycountries.js) ---------- */
+const COUNTRY_COORDS = {
+  'germany': [51.16, 10.45], 'deutschland': [51.16, 10.45],
+  'austria': [47.52, 14.55], 'osterreich': [47.52, 14.55],
+  'switzerland': [46.82, 8.23], 'schweiz': [46.82, 8.23],
+  'spain': [40.46, -3.75], 'spanien': [40.46, -3.75], 'espana': [40.46, -3.75],
+  'italy': [41.87, 12.57], 'italien': [41.87, 12.57], 'italia': [41.87, 12.57],
+  'czechia': [49.82, 15.47], 'czech republic': [49.82, 15.47], 'tschechien': [49.82, 15.47],
+  'slovakia': [48.67, 19.70], 'slowakei': [48.67, 19.70],
+  'poland': [51.92, 19.15], 'polen': [51.92, 19.15],
+  'france': [46.23, 2.21], 'frankreich': [46.23, 2.21],
+  'united kingdom': [55.38, -3.44], 'uk': [55.38, -3.44], 'great britain': [55.38, -3.44], 'england': [52.36, -1.17], 'scotland': [56.49, -4.20], 'wales': [52.13, -3.78],
+  'ireland': [53.41, -8.24], 'irland': [53.41, -8.24],
+  'netherlands': [52.13, 5.29], 'niederlande': [52.13, 5.29], 'holland': [52.13, 5.29],
+  'belgium': [50.50, 4.47], 'belgien': [50.50, 4.47],
+  'luxembourg': [49.82, 6.13], 'luxemburg': [49.82, 6.13],
+  'denmark': [56.26, 9.50], 'danemark': [56.26, 9.50],
+  'norway': [60.47, 8.47], 'norwegen': [60.47, 8.47],
+  'sweden': [60.13, 18.64], 'schweden': [60.13, 18.64],
+  'finland': [61.92, 25.75], 'finnland': [61.92, 25.75],
+  'iceland': [64.96, -19.02], 'island': [64.96, -19.02],
+  'portugal': [39.40, -8.22],
+  'hungary': [47.16, 19.50], 'ungarn': [47.16, 19.50],
+  'romania': [45.94, 24.97], 'rumanien': [45.94, 24.97],
+  'bulgaria': [42.73, 25.49], 'bulgarien': [42.73, 25.49],
+  'greece': [39.07, 21.82], 'griechenland': [39.07, 21.82],
+  'croatia': [45.10, 15.20], 'kroatien': [45.10, 15.20],
+  'slovenia': [46.15, 14.99], 'slowenien': [46.15, 14.99],
+  'serbia': [44.02, 21.01], 'serbien': [44.02, 21.01],
+  'bosnia and herzegovina': [43.92, 17.68], 'bosnia': [43.92, 17.68],
+  'montenegro': [42.71, 19.37], 'albania': [41.15, 20.17], 'north macedonia': [41.61, 21.75],
+  'ukraine': [48.38, 31.17], 'belarus': [53.71, 27.95], 'russia': [61.52, 105.32], 'russland': [61.52, 105.32],
+  'lithuania': [55.17, 23.88], 'latvia': [56.88, 24.60], 'estonia': [58.60, 25.01],
+  'moldova': [47.41, 28.37], 'turkey': [38.96, 35.24], 'turkei': [38.96, 35.24],
+  'united states': [39.83, -98.58], 'usa': [39.83, -98.58], 'vereinigte staaten': [39.83, -98.58],
+  'canada': [56.13, -106.35], 'kanada': [56.13, -106.35],
+  'mexico': [23.63, -102.55], 'mexiko': [23.63, -102.55],
+  'argentina': [-38.42, -63.62], 'argentinien': [-38.42, -63.62],
+  'brazil': [-14.24, -51.93], 'brasilien': [-14.24, -51.93], 'brasil': [-14.24, -51.93],
+  'chile': [-35.68, -71.54], 'uruguay': [-32.52, -55.77], 'paraguay': [-23.44, -58.44],
+  'colombia': [4.57, -74.30], 'venezuela': [6.42, -66.59], 'peru': [-9.19, -75.02],
+  'bolivia': [-16.29, -63.59], 'ecuador': [-1.83, -78.18], 'cuba': [21.52, -77.78],
+  'dominican republic': [18.74, -70.16], 'puerto rico': [18.22, -66.59],
+  'australia': [-25.27, 133.78], 'australien': [-25.27, 133.78],
+  'new zealand': [-40.90, 174.89], 'neuseeland': [-40.90, 174.89],
+  'south africa': [-30.56, 22.94], 'sudafrika': [-30.56, 22.94],
+  'egypt': [26.82, 30.80], 'morocco': [31.79, -7.09], 'algeria': [28.03, 1.66],
+  'tunisia': [33.89, 9.54], 'israel': [31.05, 34.85], 'palestine': [31.95, 35.23],
+  'china': [35.86, 104.20], 'japan': [36.20, 138.25], 'india': [20.59, 78.96],
+  'south korea': [35.91, 127.77], 'philippines': [12.88, 121.77], 'indonesia': [-0.79, 113.92],
+  'thailand': [15.87, 100.99], 'vietnam': [14.06, 108.28], 'iran': [32.43, 53.69], 'iraq': [33.22, 43.68]
+};
+
+// Simplified offline world continent outlines [lon, lat]
+const WORLD_POLYS = [
+  // North America
+  [[-168,66],[-162,70],[-140,70],[-125,70],[-110,69],[-94,69],[-82,66],[-78,56],[-79,52],[-64,58],[-55,52],[-60,46],[-66,45],[-70,42],[-75,35],[-80,25],[-83,29],[-90,29],[-97,26],[-96,19],[-88,21],[-86,16],[-83,10],[-79,8],[-82,9],[-88,13],[-95,16],[-105,20],[-110,25],[-115,30],[-118,34],[-124,40],[-124,48],[-130,54],[-140,60],[-152,60],[-162,55],[-166,60],[-168,66]],
+  // Greenland
+  [[-44,60],[-34,66],[-20,72],[-18,80],[-30,83],[-50,82],[-65,78],[-56,70],[-50,64],[-44,60]],
+  // South America
+  [[-79,9],[-74,11],[-62,10],[-50,1],[-35,-6],[-38,-14],[-42,-23],[-50,-30],[-54,-35],[-64,-40],[-68,-52],[-72,-55],[-75,-46],[-73,-36],[-71,-20],[-81,-5],[-78,2],[-79,9]],
+  // Europe
+  [[-9,37],[-9,43],[-2,43],[-4,48],[2,51],[6,53],[10,55],[8,57],[11,59],[18,60],[22,64],[20,68],[28,71],[38,68],[42,66],[60,68],[60,50],[46,45],[40,42],[28,41],[24,37],[20,40],[14,45],[16,38],[10,44],[5,43],[0,39],[-5,36],[-9,37]],
+  // UK & Ireland
+  [[-6,50],[1,51],[1,53],[-2,58],[-6,58],[-5,54],[-6,50]],
+  [[-10,51],[-6,52],[-6,55],[-9,55],[-10,51]],
+  // Iceland
+  [[-24,64],[-18,63.5],[-14,65],[-16,66.5],[-23,66],[-24,64]],
+  // Africa
+  [[-17,15],[-16,21],[-10,31],[-5,36],[10,37],[20,33],[32,31],[36,22],[43,12],[51,12],[44,2],[40,-10],[35,-24],[28,-33],[18,-34],[14,-20],[11,-6],[8,4],[0,5],[-8,5],[-15,10],[-17,15]],
+  // Madagascar
+  [[44,-25],[47,-25],[50,-15],[49,-12],[45,-16],[44,-25]],
+  // Asia
+  [[28,41],[40,42],[46,45],[60,50],[60,68],[80,73],[110,74],[140,72],[170,66],[162,56],[142,54],[136,44],[128,36],[122,31],[120,24],[110,20],[108,12],[103,2],[98,16],[90,22],[80,10],[74,20],[66,25],[56,26],[48,30],[36,36],[28,41]],
+  // Japan
+  [[130,31],[136,35],[141,39],[145,44],[140,42],[134,36],[130,31]],
+  // Australia
+  [[114,-22],[122,-18],[132,-12],[142,-11],[149,-20],[153,-28],[150,-37],[140,-38],[132,-32],[122,-34],[114,-34],[114,-22]],
+  // New Zealand
+  [[167,-46],[172,-41],[176,-37],[178,-38],[174,-43],[170,-46],[167,-46]]
+];
+
+const mapCv = $('mapCv'), mapCtx = mapCv.getContext('2d');
+const mapView = { x: 0, y: 0, s: 1 };
+let mapMode = 'both';
+let mapData = { countries: [], birthTotal: 0, deathTotal: 0, unmatched: 0, noCoords: [] };
+let mapHover = null, mapSelCountry = null, mapDirty = false;
+const MAP_W = 1000, MAP_H = 500;
+
+const lonToX = lon => (lon + 180) / 360 * MAP_W;
+const latToY = lat => (90 - lat) / 180 * MAP_H;
+
+function getCountryCoords(countryName) {
+  const k = norm1(countryName);
+  return COUNTRY_COORDS[k] || null;
+}
+
+function buildMapData() {
+  if (!D) return;
+  const byCountry = new Map();
+  let birthTotal = 0, deathTotal = 0, unmatched = 0;
+
+  const ensure = name => {
+    let e = byCountry.get(name);
+    if (!e) {
+      e = { name, coords: getCountryCoords(name), births: [], deaths: [] };
+      byCountry.set(name, e);
+    }
+    return e;
+  };
+
+  for (const p of D.people) {
+    if (p.bplace) {
+      const c = resolveCountry(p.bplace, aliases);
+      if (c) { ensure(c).births.push(p); birthTotal++; }
+      else unmatched++;
+    }
+    const dplace = (p.death && p.death.place) ? p.death.place : '';
+    if (dplace) {
+      const c = resolveCountry(dplace, aliases);
+      if (c) { ensure(c).deaths.push(p); deathTotal++; }
+      else unmatched++;
+    }
+  }
+
+  const countries = [...byCountry.values()];
+  const noCoords = countries.filter(c => !c.coords).map(c => c.name);
+  mapData = { countries, birthTotal, deathTotal, unmatched, noCoords };
+
+  $('mapStatsText').textContent = tr('mapStats', {
+    c: countries.length,
+    b: birthTotal,
+    d: deathTotal
+  });
+  let unmTxt = unmatched ? tr('mapUnmatched', { n: unmatched }) : '';
+  if (noCoords.length) {
+    unmTxt += (unmTxt ? ' · ' : '') + tr('mapNoCoords') + ' ' + noCoords.join(', ');
+  }
+  $('mapUnmatchedText').textContent = unmTxt;
+  $('mapLegendText').textContent = mapMode === 'birth' ? tr('mapLegendBirth') : mapMode === 'death' ? tr('mapLegendDeath') : tr('mapLegendBoth');
+}
+
+function mapResize() {
+  const dpr = window.devicePixelRatio || 1;
+  mapCv.width = Math.max(1, Math.round(mapCv.clientWidth * dpr));
+  mapCv.height = Math.max(1, Math.round(mapCv.clientHeight * dpr));
+}
+
+function mapFit() {
+  const W = mapCv.clientWidth, H = mapCv.clientHeight;
+  if (!W || !H) return;
+  mapView.s = Math.min(W / MAP_W, H / MAP_H) * 0.96;
+  mapView.x = (W - MAP_W * mapView.s) / 2;
+  mapView.y = (H - MAP_H * mapView.s) / 2;
+  mapRedraw();
+}
+
+function mapRedraw() {
+  if (!mapDirty) { mapDirty = true; requestAnimationFrame(drawMap); }
+}
+
+
+let WORLD_GEOJSON = window.WORLD_GEOJSON || null;
+
+function ensureWorldGeoJSON() {
+  if (WORLD_GEOJSON) return;
+  if (window.WORLD_GEOJSON) {
+    WORLD_GEOJSON = window.WORLD_GEOJSON;
+  }
+}
+
+function drawGeoRing(c, ring) {
+  let prevLon = null;
+  for (let i = 0; i < ring.length; i++) {
+    const pt = ring[i];
+    const lon = pt[0], lat = pt[1];
+    const x = lonToX(lon), y = latToY(lat);
+    if (i === 0 || (prevLon !== null && Math.abs(lon - prevLon) > 180)) {
+      c.moveTo(x, y);
+    } else {
+      c.lineTo(x, y);
+    }
+    prevLon = lon;
+  }
+  c.closePath();
+}
+
+function drawWorldLand(ctx, dark) {
+  if (!WORLD_GEOJSON && window.WORLD_GEOJSON) WORLD_GEOJSON = window.WORLD_GEOJSON;
+  ensureWorldGeoJSON();
+
+  ctx.fillStyle = dark ? '#2f383d' : '#f2ede2';
+  ctx.strokeStyle = dark ? '#4c5960' : '#b8b0a0';
+  ctx.lineWidth = Math.max(0.5, 0.75 / mapView.s);
+
+  if (WORLD_GEOJSON && Array.isArray(WORLD_GEOJSON.features)) {
+    ctx.beginPath();
+    for (const f of WORLD_GEOJSON.features) {
+      const g = f && f.geometry;
+      if (!g) continue;
+      if (g.type === 'Polygon') {
+        for (const ring of g.coordinates) drawGeoRing(ctx, ring);
+      } else if (g.type === 'MultiPolygon') {
+        for (const poly of g.coordinates) {
+          for (const ring of poly) drawGeoRing(ctx, ring);
+        }
+      }
+    }
+    ctx.fill('evenodd');
+    ctx.stroke();
+    return;
+  }
+
+  // Fallback auf WORLD_POLYS, falls keine GeoJSON-Datei vorliegt
+  for (const poly of WORLD_POLYS) {
+    ctx.beginPath();
+    drawGeoRing(ctx, poly);
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function drawMap() {
+  mapDirty = false;
+  if ($('mapModal').style.display !== 'flex') return;
+  const dpr = window.devicePixelRatio || 1, W = mapCv.clientWidth, H = mapCv.clientHeight;
+  mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const dark = isDark();
+  mapCtx.fillStyle = dark ? '#162433' : '#d9ecfa';
+  mapCtx.fillRect(0, 0, W, H);
+
+  mapCtx.save();
+  mapCtx.translate(mapView.x, mapView.y);
+  mapCtx.scale(mapView.s, mapView.s);
+
+  // Subtle graticule grid
+  mapCtx.strokeStyle = dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,40,80,0.08)';
+  mapCtx.lineWidth = Math.max(0.5, 0.7 / mapView.s);
+  mapCtx.beginPath();
+  for (let lon = -150; lon <= 150; lon += 30) {
+    const x = lonToX(lon);
+    mapCtx.moveTo(x, 0); mapCtx.lineTo(x, MAP_H);
+  }
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const y = latToY(lat);
+    mapCtx.moveTo(0, y); mapCtx.lineTo(MAP_W, y);
+  }
+  mapCtx.stroke();
+
+  // Land polygons (Variante A: Natural Earth GeoJSON with fallback to WORLD_POLYS)
+  drawWorldLand(mapCtx, dark);
+
+  // Country markers (constant screen size so they scale down relative to land when zooming in)
+  for (const c of mapData.countries) {
+    if (!c.coords) continue;
+    const b = mapMode === 'death' ? 0 : c.births.length;
+    const d = mapMode === 'birth' ? 0 : c.deaths.length;
+    const total = b + d;
+    if (!total) continue;
+    const x = lonToX(c.coords[1]), y = latToY(c.coords[0]);
+    const baseR = Math.min(22, Math.max(4.5, 3.5 + Math.sqrt(total) * 1.9));
+    const r = baseR / mapView.s;
+
+    let fill = '#6d44b8';
+    if (b > 0 && d === 0) fill = '#1f6fd0';
+    else if (d > 0 && b === 0) fill = '#d64541';
+
+    mapCtx.beginPath();
+    mapCtx.arc(x, y, r, 0, Math.PI * 2);
+    mapCtx.fillStyle = fill;
+    mapCtx.globalAlpha = (c === mapHover || c === mapSelCountry) ? 0.95 : 0.78;
+    mapCtx.fill();
+    mapCtx.globalAlpha = 1;
+    mapCtx.lineWidth = (c === mapSelCountry ? 2.6 : c === mapHover ? 2 : 1.1) / mapView.s;
+    mapCtx.strokeStyle = (c === mapSelCountry) ? '#f0c05a' : '#fff';
+    mapCtx.stroke();
+
+    if (baseR >= 9 || c === mapHover || c === mapSelCountry) {
+      mapCtx.fillStyle = '#fff';
+      mapCtx.font = 'bold ' + (Math.max(8, Math.min(13, baseR * 0.95)) / mapView.s).toFixed(2) + 'px ' + FONT;
+      mapCtx.textAlign = 'center';
+      mapCtx.textBaseline = 'middle';
+      mapCtx.fillText(String(total), x, y + 0.5 / mapView.s);
+    }
+  }
+
+  mapCtx.restore();
+}
+
+function mapCountryAt(px, py) {
+  let hit = null, bestDist = Infinity;
+  for (const c of mapData.countries) {
+    if (!c.coords) continue;
+    const b = mapMode === 'death' ? 0 : c.births.length;
+    const d = mapMode === 'birth' ? 0 : c.deaths.length;
+    const total = b + d;
+    if (!total) continue;
+    const sx = lonToX(c.coords[1]) * mapView.s + mapView.x;
+    const sy = latToY(c.coords[0]) * mapView.s + mapView.y;
+    const r = Math.max(8, Math.min(22, Math.max(4.5, 3.5 + Math.sqrt(total) * 1.9)));
+    const dist = Math.hypot(px - sx, py - sy);
+    if (dist <= r + 4 && dist < bestDist) { bestDist = dist; hit = c; }
+  }
+  return hit;
+}
+
+function renderMapSide(c) {
+  const side = $('mapSide');
+  if (!c) {
+    side.innerHTML = '<div class="ms-empty">' + esc(tr('mapEmptyHint')) + '</div>';
+    return;
+  }
+  let h = '<h4>' + esc(c.name) + '</h4>';
+  const bShow = mapMode !== 'death' ? c.births : [];
+  const dShow = mapMode !== 'birth' ? c.deaths : [];
+  if (bShow.length) {
+    h += '<div style="font-weight:600;font-size:12px;margin-top:4px;color:#1f6fd0;">' + esc(tr('mapBirthCount', { n: bShow.length })) + '</div>';
+    for (const p of bShow.slice(0, 100)) {
+      h += '<div class="ms-item" data-i="' + p.idx + '"><b>' + esc(fullName(p)) + '</b><small>' + esc(lifeText(p)) + (p.bplace ? ' · ' + esc(p.bplace) : '') + '</small></div>';
+    }
+  }
+  if (dShow.length) {
+    h += '<div style="font-weight:600;font-size:12px;margin-top:6px;color:#d64541;">' + esc(tr('mapDeathCount', { n: dShow.length })) + '</div>';
+    for (const p of dShow.slice(0, 100)) {
+      h += '<div class="ms-item" data-i="' + p.idx + '"><b>' + esc(fullName(p)) + '</b><small>' + esc(lifeText(p)) + (p.death && p.death.place ? ' · ' + esc(p.death.place) : '') + '</small></div>';
+    }
+  }
+  side.innerHTML = h;
+}
+
+function openMapModal() {
+  if (!D) { setStat(tr('needGedcom')); return; }
+  $('mapModalTitle').textContent = tr('mapTitle');
+  $('mapModeBothBtn').textContent = tr('mapModeBoth');
+  $('mapModeBirthBtn').textContent = tr('mapModeBirth');
+  $('mapModeDeathBtn').textContent = tr('mapModeDeath');
+  $('mapZinBtn').title = tr('mapZoomIn');
+  $('mapZoutBtn').title = tr('mapZoomOut');
+  $('mapResetBtn').textContent = tr('mapReset');
+  buildMapData();
+  renderMapSide(mapSelCountry);
+  $('mapModal').style.display = 'flex';
+  mapResize();
+  mapFit();
+}
+
+attachPanZoom(mapCv, mapView, {
+  minS: 0.4, maxS: 16, redraw: mapRedraw,
+  onPanStart: () => { mapCv.classList.add('drag'); $('mapTip').style.display = 'none'; },
+  onPanEnd: () => mapCv.classList.remove('drag'),
+  onHover: e => {
+    const rc = mapCv.getBoundingClientRect();
+    const px = e.clientX - rc.left, py = e.clientY - rc.top;
+    const hit = mapCountryAt(px, py);
+    if (hit !== mapHover) { mapHover = hit; mapCv.style.cursor = hit ? 'pointer' : 'grab'; mapRedraw(); }
+    const tip = $('mapTip');
+    if (hit) {
+      const b = hit.births.length, d = hit.deaths.length;
+      tip.textContent = hit.name + ' — ' + tr('mapBirthCount', { n: b }) + ' · ' + tr('mapDeathCount', { n: d });
+      tip.style.display = 'block';
+      tip.style.left = Math.min(rc.width - 240, Math.max(8, px + 14)) + 'px';
+      tip.style.top = Math.min(rc.height - 40, Math.max(8, py + 14)) + 'px';
+    } else {
+      tip.style.display = 'none';
+    }
+  },
+  onTap: (e, px, py) => {
+    const hit = mapCountryAt(px, py);
+    mapSelCountry = hit;
+    renderMapSide(hit);
+    mapRedraw();
+  }
+});
+
+$('mapBtn').addEventListener('click', openMapModal);
+$('mMapBtn').addEventListener('click', () => { closeMobileDrawer(); openMapModal(); });
+$('mapCloseBtn').addEventListener('click', () => { $('mapModal').style.display = 'none'; });
+$('mapZinBtn').addEventListener('click', () => {
+  const cx = mapCv.clientWidth / 2, cy = mapCv.clientHeight / 2;
+  const ns = Math.min(16, mapView.s * 1.4), k = ns / mapView.s;
+  mapView.x = cx - (cx - mapView.x) * k; mapView.y = cy - (cy - mapView.y) * k; mapView.s = ns;
+  mapRedraw();
+});
+$('mapZoutBtn').addEventListener('click', () => {
+  const cx = mapCv.clientWidth / 2, cy = mapCv.clientHeight / 2;
+  const ns = Math.max(0.4, mapView.s / 1.4), k = ns / mapView.s;
+  mapView.x = cx - (cx - mapView.x) * k; mapView.y = cy - (cy - mapView.y) * k; mapView.s = ns;
+  mapRedraw();
+});
+$('mapResetBtn').addEventListener('click', mapFit);
+$('mapModal').addEventListener('click', e => {
+  const mb = e.target.closest ? e.target.closest('button[data-mmode]') : null;
+  if (mb) {
+    mapMode = mb.dataset.mmode;
+    $('mapModal').querySelectorAll('button[data-mmode]').forEach(b => b.classList.toggle('on', b === mb));
+    buildMapData();
+    renderMapSide(mapSelCountry);
+    mapRedraw();
+    return;
+  }
+  const it = e.target.closest ? e.target.closest('#mapSide .ms-item[data-i]') : null;
+  if (it) {
+    $('mapModal').style.display = 'none';
+    if (relVisible()) relHideView();
+    selectPerson(D.people[+it.dataset.i], true);
+  }
+});
+window.addEventListener('resize', () => { if ($('mapModal').style.display === 'flex') { mapResize(); mapRedraw(); } });
+
 $('globalStatsBtn').addEventListener('click', openGlobalStats);
 $('mGlobalStatsBtn').addEventListener('click', () => { closeMobileDrawer(); openGlobalStats(); });
 
@@ -5676,6 +6180,8 @@ function applyLanguage(newLang) {
   $('listBtn').title = tr('listBtnTitle');
   $('mListBtn').textContent = tr('listBtn');
   $('mListBtn').title = tr('listBtnTitle');
+  if ($('mapBtn')) { $('mapBtn').textContent = tr('mapBtn'); $('mapBtn').title = tr('mapBtnTitle'); }
+  if ($('mMapBtn')) { $('mMapBtn').textContent = tr('mapBtn'); $('mMapBtn').title = tr('mapBtnTitle'); }
   $('treeBtn').textContent = tr('treeBtn');
   $('treeBtn').title = tr('treeTitle');
   $('mTreeBtn').textContent = tr('treeBtn');

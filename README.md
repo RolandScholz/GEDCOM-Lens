@@ -52,6 +52,7 @@ All files should be placed in the same directory:
   * If a **`family_tree.js`** is present in the folder, the family tree loads automatically on startup and the "Open GEDCOM" buttons are hidden.
   * Alternatively, when served via a local web server, the app automatically looks for **`family_tree.ged`**, or you can select any `.ged` file manually via the Open button or drag & drop.
 * **`countries.js`** *(recommended)* – Standard mapping table (`window.COUNTRIES_TEXT`) to automatically match birthplaces to countries and color-code individuals accordingly.
+* **`world.js`** *(optional)* – High-detail offline world map data (`window.WORLD_GEOJSON`) for the World Map view. If omitted, a simplified built-in continent outline is used as a fallback.
 * **`mycountries.js`** *(optional, ignored by Git)* – Personal additions/overrides (`window.MY_COUNTRIES_TEXT`) that are **merged on top of `countries.js`**. Put only your own custom countries or regions here so you can update `countries.js` from the repository without merge conflicts.
 * **`Photos/` with `Photos/photos.js`** *(optional)* – Folder for portrait photos. The `photos.js` file (`window.PHOTOS`) maps GEDCOM IDs to their respective image files and optional crop rectangles.
 
@@ -83,6 +84,7 @@ Download **`gedcom-lens.html`** together with **all `*.js` files** from the repo
 * `i18n.js`
 * `search.js`
 * `countries.js`
+* *(optional)* `world.js` – high-detail offline world map data
 * *(optional)* `mycountries.js` – your personal country/region additions
 * *(optional)* `family_tree.js` – pre-converted family tree data (created with `ged_to_js.py`)
 * *(optional)* `Photos/` folder containing `Photos/photos.js` and your portrait images
@@ -123,7 +125,7 @@ If you want a **single HTML file** that you can easily copy to a smartphone, sen
 
 ## Tools
 
-* `bundle_gedcom_lens.py`: Bundles `gedcom-lens.html`, `i18n.js`, `search.js`, `family_tree.js`, `countries.js`, optional `mycountries.js`, `Photos/photos.js`, and all photos into a single standalone HTML file (`gedcom-lens_complete.html`). Useful for easily sharing the family tree viewer.
+* `bundle_gedcom_lens.py`: Bundles `gedcom-lens.html`, `i18n.js`, `search.js`, `family_tree.js`, optional `world.js`, `countries.js`, optional `mycountries.js`, `Photos/photos.js`, and all photos into a single standalone HTML file (`gedcom-lens_complete.html`). Useful for easily sharing the family tree viewer.
 * `download_photos.py`: Extracts all photo links from a GEDCOM file and downloads them into the `Photos` subdirectory.
 * `ged_to_js.py`: Converts a GEDCOM file (`family_tree.ged`) into a JS file (`family_tree.js`) that can be loaded directly by `gedcom-lens.html`.
 

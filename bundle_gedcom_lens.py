@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bundles gedcom-lens.html, i18n.js, search.js, family_tree.js, countries.js, mycountries.js,
+Bundles gedcom-lens.html, i18n.js, search.js, family_tree.js, world.js, countries.js, mycountries.js,
 Photos/photos.js, and all linked image files from the Photos/ folder into a single
 standalone HTML file (e.g., gedcom-lens_complete.html).
 """
@@ -77,6 +77,10 @@ def build_bundle(src_dir: Path, out_file: Path) -> None:
     if (src_dir / "family_tree.js").is_file():
         family_tree_js = (src_dir / "family_tree.js").read_text(encoding="utf-8")
 
+    world_js = ""
+    if (src_dir / "world.js").is_file():
+        world_js = (src_dir / "world.js").read_text(encoding="utf-8")
+
     countries_js = ""
     if (src_dir / "countries.js").is_file():
         countries_js = (src_dir / "countries.js").read_text(encoding="utf-8")
@@ -106,6 +110,8 @@ def build_bundle(src_dir: Path, out_file: Path) -> None:
         "./mycountries.js": mycountries_js,
         "family_tree.js": family_tree_js,
         "./family_tree.js": family_tree_js,
+        "world.js": world_js,
+        "./world.js": world_js,
     }
 
     def replace_script_tag(match: re.Match) -> str:
@@ -127,8 +133,8 @@ def build_bundle(src_dir: Path, out_file: Path) -> None:
     # 2. Inject embedded photo map and switch getPhoto(p) to use Data URLs first
     embedded_block = (
         "\n<script>\n"
-        f"window.EMBEDDED_FOTOS = {json.dumps(photo_map, ensure_ascii=False, separators=(',', ':'))};\n"
-        "</script>\n"
+        + f"window.EMBEDDED_FOTOS = {json.dumps(photo_map, ensure_ascii=False, separators=(',', ':'))};\n"
+        + "</script>\n"
     )
 
     if "</body>" in html:
@@ -194,7 +200,7 @@ def main() -> None:
         "--dir",
         type=Path,
         default=Path("."),
-        help="Source directory containing gedcom-lens.html, i18n.js, search.js, family_tree.js, countries.js, optional mycountries.js, and Photos/ (default: current directory)",
+        help="Source directory containing gedcom-lens.html, i18n.js, search.js, family_tree.js, countries.js, optional world.js, optional mycountries.js, and Photos/ (default: current directory)",
     )
     parser.add_argument(
         "--out",
