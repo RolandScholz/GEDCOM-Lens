@@ -1,5 +1,7 @@
 # GEDCOM Lens
 
+**English** | [Deutsch](README.de.md) | [Español](README.es.md)
+
 An interactive, browser-based GEDCOM viewer for family trees. The application runs completely locally in the browser (no server or upload required), works seamlessly on desktop computers as well as smartphones and tablets, and combines fast canvas rendering with powerful genealogy analysis tools.
 
 ![GEDCOM Lens Screenshot](screenshot.png)
