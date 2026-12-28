@@ -15,6 +15,7 @@ An interactive, browser-based GEDCOM viewer for family trees. The application ru
 * **Full Chart View:** Renders the entire connected tree with dedicated lane channels to minimize crossings, plus an optional **"Force 0 crossings"** mode that introduces reference duplicate cards (`↪`).
 * **Ancestors & Descendants View:** Focused lineage chart centered on any person with toggles for **siblings of ancestors** and **own siblings**, a **Previous person** history button, and click-to-rebuild navigation.
 * **Fan Chart View:** Visualizes an individual's ancestors as a radial semicircular fan chart spanning multiple generations, making it easy to spot lineage branches, missing ancestors, and birth-country or surname color patterns at a glance. Click any wedge to inspect that person.
+* **World Map:** Interactively visualizes birth and death places on an offline world map (with pan/zoom, filters for *Both*, *Birth places*, and *Death places*, a side panel listing people per country, and support for `countries.js` and `mycountries.js`).
 * **Responsive Mobile UI:** Compact top bar, collapsible drawer menu, bottom-sheet person info panel, and focus chip tailored for smartphones and tablets.
 * **Themes & Multi-Language:** Supports **Auto**, **Light**, and **Dark** themes (follows system preference by default) and switches live between **German (DE)**, **English (EN)**, and **Spanish (ES)**.
 
