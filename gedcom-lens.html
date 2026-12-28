@@ -169,6 +169,28 @@
   #searchModal .sres-dt { color: #58534a; font-size: 12.5px; margin-left: 4px; }
   #searchModal .sres-why { color: #6b665b; font-size: 12px; margin-top: 2px; padding-left: 14px; }
   #searchModal .smore { margin-top: 8px; text-align: center; }
+  #listModal { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); width: 780px; max-width: 95vw; max-height: calc(100vh - 76px);
+    overflow: hidden; display: none; flex-direction: column; background: #fff; border: 1px solid #b9b3a6; border-radius: 10px; z-index: 44;
+    box-shadow: 0 10px 32px rgba(0,0,0,.3); font-size: 13px; line-height: 1.45; }
+  #listModal .hd { padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex: none;
+    background: #faf8f3; border-bottom: 1px solid #ddd; font-size: 15px; }
+  #listModal .lbar { padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; flex: none;
+    background: #faf8f3; border-bottom: 1px solid #e5e0d5; }
+  #listModal .lbar input[type="search"] { flex: 1 1 200px; min-width: 140px; height: 32px; padding: 0 9px; border: 1px solid #b9b3a6; border-radius: 6px; font: inherit; background: #fff; color: #222; }
+  #listModal .lbar select { height: 32px; padding: 0 6px; border: 1px solid #b9b3a6; border-radius: 6px; font: inherit; background: #fff; color: #222; cursor: pointer; }
+  #listModal .lcnt { font-size: 12px; color: #58534a; white-space: nowrap; margin-left: auto; }
+  #listModal .lbody { overflow: auto; flex: 1 1 auto; padding: 6px 10px 12px; }
+  #listModal .lrow { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-bottom: 1px solid #eee; border-radius: 6px; cursor: pointer; }
+  #listModal .lrow:hover { background: #e6eefa; }
+  #listModal .lphoto { width: 42px; height: 52px; flex: none; border-radius: 4px; overflow: hidden; background: #e6e2d8; border: 1px solid rgba(0,0,0,.15); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #7a7466; }
+  #listModal .lphoto.m { background: #cfe3f7; color: #3a6490; }
+  #listModal .lphoto.f { background: #f7d6e0; color: #9c4a66; }
+  #listModal .lphoto canvas { width: 42px; height: 52px; display: block; }
+  #listModal .linfo { flex: 1 1 auto; min-width: 0; }
+  #listModal .lname { font-weight: 600; color: #1f5f9f; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #listModal .ldates { color: #3a372f; font-size: 12.5px; margin-top: 2px; }
+  #listModal .lplace { color: #6b665b; font-size: 12px; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #listModal .lempty { padding: 24px 12px; text-align: center; color: #6b665b; }
   #rel { position: fixed; left: 12px; top: calc(var(--bar) + 10px); width: 340px; max-height: calc(100vh - var(--bar) - 30px);
     overflow: auto; background: #fff; border: 1px solid #b9b3a6; border-radius: 10px; padding: 10px 12px; display: none; z-index: 20;
     box-shadow: 0 6px 22px rgba(0,0,0,.25); font-size: 13px; line-height: 1.45; }
@@ -354,10 +376,10 @@
     html[data-theme="dark"] button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
     html[data-theme="dark"] button:hover { background: var(--surface-hover); }
     html[data-theme="dark"] button.on { background: #2f5d8a; color: #fff; border-color: #3f75aa; }
-    html[data-theme="dark"] #q, html[data-theme="dark"] #rel .rw input, html[data-theme="dark"] #colorMode, html[data-theme="dark"] #themeSel, html[data-theme="dark"] #mThemeSel, html[data-theme="dark"] #mColorMode, html[data-theme="dark"] #mLangSel, html[data-theme="dark"] #langSel, html[data-theme="dark"] #dupModal .dopts select, html[data-theme="dark"] #dupModal .dopts input[type="number"], html[data-theme="dark"] #searchModal select, html[data-theme="dark"] #searchModal input[type="text"], html[data-theme="dark"] #searchModal input[type="number"] {
+    html[data-theme="dark"] #q, html[data-theme="dark"] #rel .rw input, html[data-theme="dark"] #colorMode, html[data-theme="dark"] #themeSel, html[data-theme="dark"] #mThemeSel, html[data-theme="dark"] #mColorMode, html[data-theme="dark"] #mLangSel, html[data-theme="dark"] #langSel, html[data-theme="dark"] #dupModal .dopts select, html[data-theme="dark"] #dupModal .dopts input[type="number"], html[data-theme="dark"] #searchModal select, html[data-theme="dark"] #searchModal input[type="text"], html[data-theme="dark"] #listModal .lbar input[type="search"], html[data-theme="dark"] #listModal .lbar select, html[data-theme="dark"] #searchModal input[type="number"] {
       background: var(--surface-alt); color: var(--fg); border-color: var(--border);
     }
-    html[data-theme="dark"] #results, html[data-theme="dark"] #legend, html[data-theme="dark"] #unmatched, html[data-theme="dark"] #statsModal, html[data-theme="dark"] #dupModal, html[data-theme="dark"] #plausModal, html[data-theme="dark"] #searchModal, html[data-theme="dark"] #rel, html[data-theme="dark"] #famBar, html[data-theme="dark"] #info, html[data-theme="dark"] #focusChip, html[data-theme="dark"] #mini, html[data-theme="dark"] #mobileDrawer, html[data-theme="dark"] .dd-menu {
+    html[data-theme="dark"] #results, html[data-theme="dark"] #legend, html[data-theme="dark"] #unmatched, html[data-theme="dark"] #statsModal, html[data-theme="dark"] #dupModal, html[data-theme="dark"] #plausModal, html[data-theme="dark"] #listModal, html[data-theme="dark"] #searchModal, html[data-theme="dark"] #rel, html[data-theme="dark"] #famBar, html[data-theme="dark"] #info, html[data-theme="dark"] #focusChip, html[data-theme="dark"] #mini, html[data-theme="dark"] #mobileDrawer, html[data-theme="dark"] .dd-menu {
       background: var(--surface); color: var(--fg); border-color: var(--border-mid);
     }
     html[data-theme="dark"] .dd.open .dd-btn { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
@@ -366,22 +388,24 @@
     html[data-theme="dark"] .dd-menu button.on { background: #2f5d8a; color: #fff; }
     html[data-theme="dark"] .dd-sep { background: var(--border-soft); }
     html[data-theme="dark"] #relView { background: var(--bg); }
+    html[data-theme="dark"] #listModal .lrow { border-bottom-color: var(--border-line); }
+    html[data-theme="dark"] #listModal .ldates { color: var(--fg); }
     html[data-theme="dark"] #results div, html[data-theme="dark"] #unmatched .um, html[data-theme="dark"] #rel .rl div { border-bottom-color: var(--border-line); }
-    html[data-theme="dark"] #results div.act, html[data-theme="dark"] #results div:hover, html[data-theme="dark"] #unmatched .um:hover, html[data-theme="dark"] #rel .rl div.act, html[data-theme="dark"] #rel .rl div:hover, html[data-theme="dark"] #searchModal .sres:hover {
+    html[data-theme="dark"] #results div.act, html[data-theme="dark"] #results div:hover, html[data-theme="dark"] #unmatched .um:hover, html[data-theme="dark"] #rel .rl div.act, html[data-theme="dark"] #rel .rl div:hover, html[data-theme="dark"] #listModal .lrow:hover, html[data-theme="dark"] #searchModal .sres:hover {
       background: var(--accent-bg);
     }
     html[data-theme="dark"] #results .more, html[data-theme="dark"] #results small, html[data-theme="dark"] #rel .rl .more, html[data-theme="dark"] #rel .rl small, html[data-theme="dark"] #stat, html[data-theme="dark"] #legend .hd, html[data-theme="dark"] #legend .lg b, html[data-theme="dark"] #unmatched .note, html[data-theme="dark"] #unmatched .um b, html[data-theme="dark"] #rel .note, html[data-theme="dark"] #rel .muted, html[data-theme="dark"] #famBar .fs, html[data-theme="dark"] #famBar .lg, html[data-theme="dark"] #plausModal .pitem.sel { background: var(--accent-bg); border-color: var(--accent); }
     html[data-theme="dark"] #plausModal .pitem-other { border-top-color: var(--border-soft); color: var(--muted-2); }
-    html[data-theme="dark"] #info .muted, html[data-theme="dark"] #hint, html[data-theme="dark"] #mobileDrawer .mstat, html[data-theme="dark"] #statsModal .bar-val, html[data-theme="dark"] #statsModal .kpi span, html[data-theme="dark"] #dupModal .dsum, html[data-theme="dark"] #dupModal .dcl-why, html[data-theme="dark"] #plausModal .psum, html[data-theme="dark"] #plausModal .pmsg, html[data-theme="dark"] #searchModal .srbar, html[data-theme="dark"] #searchModal .sres-dt, html[data-theme="dark"] #searchModal .sres-why {
+    html[data-theme="dark"] #info .muted, html[data-theme="dark"] #hint, html[data-theme="dark"] #mobileDrawer .mstat, html[data-theme="dark"] #statsModal .bar-val, html[data-theme="dark"] #statsModal .kpi span, html[data-theme="dark"] #dupModal .dsum, html[data-theme="dark"] #dupModal .dcl-why, html[data-theme="dark"] #plausModal .psum, html[data-theme="dark"] #plausModal .pmsg, html[data-theme="dark"] #searchModal .srbar, html[data-theme="dark"] #searchModal .sres-dt, html[data-theme="dark"] #listModal .lcnt, html[data-theme="dark"] #listModal .lplace, html[data-theme="dark"] #listModal .lempty, html[data-theme="dark"] #searchModal .sres-why {
       color: var(--muted);
     }
     html[data-theme="dark"] #legend .cnav, html[data-theme="dark"] #rel .relslot.act {
       background: var(--accent-nav); border-color: var(--accent-nav-border);
     }
-    html[data-theme="dark"] #legend .cnav span, html[data-theme="dark"] #legend a, html[data-theme="dark"] #statsModal a, html[data-theme="dark"] #dupModal .dcl-mem a, html[data-theme="dark"] #plausModal .pitem-hd a, html[data-theme="dark"] #searchModal .sres-nm, html[data-theme="dark"] #info a { color: var(--accent); }
+    html[data-theme="dark"] #legend .cnav span, html[data-theme="dark"] #legend a, html[data-theme="dark"] #statsModal a, html[data-theme="dark"] #dupModal .dcl-mem a, html[data-theme="dark"] #plausModal .pitem-hd a, html[data-theme="dark"] #listModal .lname, html[data-theme="dark"] #searchModal .sres-nm, html[data-theme="dark"] #info a { color: var(--accent); }
     html[data-theme="dark"] #legend .cnav button { background: var(--surface-alt); border-color: var(--border); color: var(--fg); }
     html[data-theme="dark"] #legend .cnav button:hover, html[data-theme="dark"] #legend .lg:hover, html[data-theme="dark"] #legend .lg.on { background: var(--accent-bg); }
-    html[data-theme="dark"] #unmatched .hd, html[data-theme="dark"] #statsModal .hd, html[data-theme="dark"] #dupModal .hd, html[data-theme="dark"] #plausModal .hd, html[data-theme="dark"] #searchModal .hd, html[data-theme="dark"] #searchModal .sgrp, html[data-theme="dark"] #statsModal .kpi, html[data-theme="dark"] #dupModal .dopts, html[data-theme="dark"] #dupModal .dcl, html[data-theme="dark"] #plausModal .pitem {
+    html[data-theme="dark"] #unmatched .hd, html[data-theme="dark"] #statsModal .hd, html[data-theme="dark"] #dupModal .hd, html[data-theme="dark"] #plausModal .hd, html[data-theme="dark"] #listModal .hd, html[data-theme="dark"] #listModal .lbar, html[data-theme="dark"] #searchModal .hd, html[data-theme="dark"] #searchModal .sgrp, html[data-theme="dark"] #statsModal .kpi, html[data-theme="dark"] #dupModal .dopts, html[data-theme="dark"] #dupModal .dcl, html[data-theme="dark"] #plausModal .pitem {
       background: var(--surface-alt); border-color: var(--border-soft);
     }
     html[data-theme="dark"] #statsModal h4, html[data-theme="dark"] #statsModal .kv, html[data-theme="dark"] #info .nb, html[data-theme="dark"] #relText, html[data-theme="dark"] #mobileDrawer .mstat {
@@ -427,6 +451,7 @@
       <button type="button" id="famBtn" title="Show all ancestors (with siblings) and descendants of the selected person">Ancestors &amp; Descendants</button>
       <button type="button" id="fanBtn" title="Show ancestor fan chart of the selected person">Fan Chart</button>
       <button type="button" id="relBtn" title="Show relationship between two people">Relationship</button>
+      <button type="button" id="listBtn" title="Show all people as a sortable list with photo and life dates">List View</button>
       <div class="dd-sep"></div>
       <label class="chk"><input type="checkbox" id="onlyFocus"> Focus only</label>
     </div>
@@ -465,6 +490,7 @@
     <button id="mFamBtn">Ancestors &amp; Descendants</button>
     <button id="mFanBtn">Fan Chart</button>
     <button id="mTreeBtn">Full Chart</button>
+    <button id="mListBtn">List View</button>
     <button id="mDupBtn">Duplicates</button>
     <button id="mPlausBtn">Plausibility</button>
     <button id="mGlobalStatsBtn">Statistics</button>
@@ -502,6 +528,7 @@
 <div id="dupModal"></div>
 <div id="plausModal"></div>
 <div id="searchModal"></div>
+<div id="listModal"></div>
 <div id="relView"><canvas id="rcv"></canvas>
   <div id="famBar">
     <div class="ft" id="famTitle"></div><div class="fs" id="famSub"></div>
@@ -2907,6 +2934,7 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (relVisible()) relHideView();
     else if ($('searchModal').style.display === 'block') $('searchModal').style.display = 'none';
+    else if ($('listModal').style.display === 'flex') $('listModal').style.display = 'none';
     else if ($('plausModal').style.display === 'block') $('plausModal').style.display = 'none';
     else if ($('dupModal').style.display === 'block') $('dupModal').style.display = 'none';
     else if ($('statsModal').style.display === 'block') $('statsModal').style.display = 'none';
@@ -5365,6 +5393,186 @@ $('searchModal').addEventListener('click', e => {
   }
 });
 
+/* ---------- Sortable People List View ---------- */
+let listSort = 'surname';
+let listFilter = '';
+
+function listDateKey(ev, fallbackYear) {
+  if (ev && ev.date) {
+    const y = yearOf(ev.date);
+    const md = parseMonthDay(ev.date);
+    if (y !== null) return y * 10000 + (md ? md.month : 0) * 100 + (md ? md.day : 0);
+  }
+  if (fallbackYear !== null && fallbackYear !== undefined) return fallbackYear * 10000;
+  return null;
+}
+
+function getFilteredSortedList() {
+  if (!D) return { list: [], total: 0 };
+  const named = D.people.filter(p => (p.given && p.given.trim()) || (p.surname && p.surname.trim()));
+  const total = named.length;
+  const q = norm(listFilter || '').trim();
+  const toks = q ? q.split(/[\s,\/]+/).filter(Boolean) : [];
+  let list = toks.length
+    ? named.filter(p => {
+        const hay = p.search + ' ' + norm(p.bplace || '') + ' ' + norm((p.death && p.death.place) || '');
+        return toks.every(t => hay.indexOf(t) >= 0);
+      })
+    : named.slice();
+
+  const cmpStr = (a, b) => a.localeCompare(b, LANG || 'de', { sensitivity: 'base' });
+  const cmpNullLast = (a, b, asc) => {
+    if (a === null && b === null) return 0;
+    if (a === null) return 1;
+    if (b === null) return -1;
+    return asc ? (a - b) : (b - a);
+  };
+
+  list.sort((a, b) => {
+    if (listSort === 'surname') {
+      return cmpStr(a.surname || '', b.surname || '') || cmpStr(a.given || '', b.given || '') || cmpNullLast(listDateKey(a.birth, a.by), listDateKey(b.birth, b.by), true);
+    }
+    if (listSort === 'given') {
+      return cmpStr(a.given || '', b.given || '') || cmpStr(a.surname || '', b.surname || '') || cmpNullLast(listDateKey(a.birth, a.by), listDateKey(b.birth, b.by), true);
+    }
+    if (listSort === 'birthAsc') {
+      return cmpNullLast(listDateKey(a.birth, a.by), listDateKey(b.birth, b.by), true) || cmpStr(a.surname || '', b.surname || '') || cmpStr(a.given || '', b.given || '');
+    }
+    if (listSort === 'birthDesc') {
+      return cmpNullLast(listDateKey(a.birth, a.by), listDateKey(b.birth, b.by), false) || cmpStr(a.surname || '', b.surname || '') || cmpStr(a.given || '', b.given || '');
+    }
+    if (listSort === 'deathAsc') {
+      return cmpNullLast(listDateKey(a.death, a.dy), listDateKey(b.death, b.dy), true) || cmpStr(a.surname || '', b.surname || '') || cmpStr(a.given || '', b.given || '');
+    }
+    if (listSort === 'deathDesc') {
+      return cmpNullLast(listDateKey(a.death, a.dy), listDateKey(b.death, b.dy), false) || cmpStr(a.surname || '', b.surname || '') || cmpStr(a.given || '', b.given || '');
+    }
+    return cmpStr(a.nameKey || '', b.nameKey || '');
+  });
+  return { list, total };
+}
+
+function listRowHtml(p) {
+  const displayName = (listSort === 'surname' && p.surname)
+    ? p.surname + (p.given ? ', ' + p.given : '')
+    : ((p.given + ' ' + p.surname).trim());
+  const bStr = p.birth && p.birth.date ? formatFullDate(p.birth.date) : (p.by !== null ? String(p.by) : '');
+  const dStr = p.death && p.death.date ? formatFullDate(p.death.date) : (p.dy !== null ? String(p.dy) : '');
+  const dateParts = [];
+  if (bStr) dateParts.push('* ' + (p.birth && p.birth.approx ? '~' : '') + bStr);
+  if (dStr) dateParts.push('† ' + dStr);
+  else if (p.death) dateParts.push('†');
+  const placeParts = [];
+  if (p.bplace) placeParts.push(p.bplace);
+  if (p.death && p.death.place && p.death.place !== p.bplace) placeParts.push('† ' + p.death.place);
+  const sexCls = p.sex === 'M' ? ' m' : p.sex === 'F' ? ' f' : '';
+  const phIcon = p.photo ? '' : (p.sex === 'M' ? '♂' : p.sex === 'F' ? '♀' : '•');
+  return '<div class="lrow" data-i="' + p.idx + '">' +
+    '<div class="lphoto' + sexCls + '"' + (p.photo ? ' data-ph="1"' : '') + '>' + phIcon + '</div>' +
+    '<div class="linfo">' +
+      '<div class="lname">' + esc(displayName) + '</div>' +
+      (dateParts.length ? '<div class="ldates">' + esc(dateParts.join('  ·  ')) + '</div>' : '') +
+      (placeParts.length ? '<div class="lplace">' + esc(placeParts.join('  ·  ')) + '</div>' : '') +
+    '</div>' +
+  '</div>';
+}
+
+function hydrateListPhotos(container) {
+  const rows = container.querySelectorAll('.lrow .lphoto[data-ph="1"]');
+  rows.forEach(box => {
+    const row = box.closest('.lrow');
+    if (!row) return;
+    const p = D.people[+row.dataset.i];
+    if (!p || !p.photo) return;
+    const ph = getPhoto(p);
+    if (ph) {
+      const pc = document.createElement('canvas');
+      pc.width = 84; pc.height = 104;
+      drawPhoto(pc.getContext('2d'), ph, p.photo, 0, 0, 84, 104);
+      box.innerHTML = '';
+      box.appendChild(pc);
+    }
+  });
+}
+
+function renderListBody() {
+  const el = $('listModal');
+  if (!D || el.style.display !== 'flex') return;
+  const { list, total } = getFilteredSortedList();
+  const cntEl = el.querySelector('.lcnt');
+  if (cntEl) {
+    cntEl.textContent = list.length === total
+      ? tr('listCount', { n: total })
+      : tr('listCountFiltered', { n: list.length, total });
+  }
+  const body = el.querySelector('.lbody');
+  if (!body) return;
+  if (!list.length) {
+    body.innerHTML = '<div class="lempty">' + esc(tr('listEmpty')) + '</div>';
+    return;
+  }
+  body.innerHTML = list.map(listRowHtml).join('');
+  hydrateListPhotos(body);
+}
+
+function renderListModal() {
+  const el = $('listModal');
+  if (!D) { el.style.display = 'none'; return; }
+  el.innerHTML =
+    '<div class="hd"><div><b>' + esc(tr('listTitle')) + '</b></div><button data-lact="close">' + esc(tr('close')) + '</button></div>' +
+    '<div class="lbar">' +
+      '<input type="search" id="listFilterInp" placeholder="' + esc(tr('listFilterPh')) + '" value="' + esc(listFilter) + '" autocomplete="off" spellcheck="false">' +
+      '<label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">' + esc(tr('listSortLabel')) + ' ' +
+        '<select id="listSortSel">' +
+          '<option value="surname"' + (listSort === 'surname' ? ' selected' : '') + '>' + esc(tr('listSortSurname')) + '</option>' +
+          '<option value="given"' + (listSort === 'given' ? ' selected' : '') + '>' + esc(tr('listSortGiven')) + '</option>' +
+          '<option value="birthAsc"' + (listSort === 'birthAsc' ? ' selected' : '') + '>' + esc(tr('listSortBirthAsc')) + '</option>' +
+          '<option value="birthDesc"' + (listSort === 'birthDesc' ? ' selected' : '') + '>' + esc(tr('listSortBirthDesc')) + '</option>' +
+          '<option value="deathAsc"' + (listSort === 'deathAsc' ? ' selected' : '') + '>' + esc(tr('listSortDeathAsc')) + '</option>' +
+          '<option value="deathDesc"' + (listSort === 'deathDesc' ? ' selected' : '') + '>' + esc(tr('listSortDeathDesc')) + '</option>' +
+        '</select>' +
+      '</label>' +
+      '<span class="lcnt"></span>' +
+    '</div>' +
+    '<div class="lbody"></div>';
+  el.style.display = 'flex';
+  renderListBody();
+}
+
+function openListModal() {
+  if (!D) { setStat(tr('needGedcom')); return; }
+  renderListModal();
+}
+
+$('listBtn').addEventListener('click', openListModal);
+$('mListBtn').addEventListener('click', () => { closeMobileDrawer(); openListModal(); });
+
+$('listModal').addEventListener('input', e => {
+  if (e.target && e.target.id === 'listFilterInp') {
+    listFilter = e.target.value;
+    renderListBody();
+  }
+});
+
+$('listModal').addEventListener('change', e => {
+  if (e.target && e.target.id === 'listSortSel') {
+    listSort = e.target.value;
+    renderListBody();
+  }
+});
+
+$('listModal').addEventListener('click', e => {
+  const row = e.target.closest ? e.target.closest('.lrow[data-i]') : null;
+  if (row) {
+    $('listModal').style.display = 'none';
+    if (relVisible()) relHideView();
+    selectPerson(D.people[+row.dataset.i], true);
+    return;
+  }
+  const bt = e.target.closest ? e.target.closest('button[data-lact="close"]') : null;
+  if (bt) $('listModal').style.display = 'none';
+});
+
 $('globalStatsBtn').addEventListener('click', openGlobalStats);
 $('mGlobalStatsBtn').addEventListener('click', () => { closeMobileDrawer(); openGlobalStats(); });
 
@@ -5464,6 +5672,10 @@ function applyLanguage(newLang) {
   $('relBtn').textContent = tr('relBtn');
   $('relBtn').title = tr('relTitle');
   $('mRelBtn').textContent = tr('relBtn');
+  $('listBtn').textContent = tr('listBtn');
+  $('listBtn').title = tr('listBtnTitle');
+  $('mListBtn').textContent = tr('listBtn');
+  $('mListBtn').title = tr('listBtnTitle');
   $('treeBtn').textContent = tr('treeBtn');
   $('treeBtn').title = tr('treeTitle');
   $('mTreeBtn').textContent = tr('treeBtn');
@@ -5563,6 +5775,7 @@ function applyLanguage(newLang) {
     if ($('statsModal').style.display === 'block') renderStatsModal();
     if ($('dupModal').style.display === 'block') renderDupModal();
     if ($('searchModal').style.display === 'block') renderSearchModal();
+    if ($('listModal').style.display === 'flex') renderListModal();
     if ($('plausModal').style.display === 'block') { plausIssues = runPlausibilityCheck(); renderPlausModal(); }
     if ($('unmatched').style.display === 'block') openUnmatched();
     if (relVisible()) {
