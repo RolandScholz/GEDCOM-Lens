@@ -145,16 +145,3 @@ For `download_photos.py` to resize downloaded photos and bake in crop rectangles
   python -m pip install --upgrade pip
   python -m pip install pillow
   ```
-
-## Running Tests
-
-The `tests/` directory contains lightweight, zero-dependency unit tests.
-
-* **Python tests** (tools & `i18n.js` key parity):
-  ```powershell
-  python -m unittest discover -s tests -v
-  ```
-* **JavaScript logic tests** (requires Node.js 18+; optional):
-  ```powershell
-  node --test tests/test_viewer_logic.mjs
-  ```

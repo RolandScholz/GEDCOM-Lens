@@ -145,16 +145,3 @@ Damit `download_photos.py` heruntergeladene Fotos standardmäßig in der Größe
   python -m pip install --upgrade pip
   python -m pip install pillow
   ```
-
-## Tests ausführen
-
-Das Verzeichnis `tests/` enthält schlanke Unit-Tests ohne externe Abhängigkeiten.
-
-* **Python-Tests** (Werkzeuge & `i18n.js`-Schlüsselparität):
-  ```powershell
-  python -m unittest discover -s tests -v
-  ```
-* **JavaScript-Logiktests** (erfordert Node.js 18+; optional):
-  ```powershell
-  node --test tests/test_viewer_logic.mjs
-  ```

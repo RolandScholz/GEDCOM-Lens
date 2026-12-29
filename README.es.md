@@ -145,16 +145,3 @@ Para que `download_photos.py` redimensione las fotos descargadas y aplique los r
   python -m pip install --upgrade pip
   python -m pip install pillow
   ```
-
-## Ejecutar pruebas
-
-El directorio `tests/` contiene pruebas unitarias ligeras sin dependencias.
-
-* **Pruebas de Python** (herramientas y paridad de claves de `i18n.js`):
-  ```powershell
-  python -m unittest discover -s tests -v
-  ```
-* **Pruebas de lógica JavaScript** (requiere Node.js 18+; opcional):
-  ```powershell
-  node --test tests/test_viewer_logic.mjs
-  ```
