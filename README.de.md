@@ -96,9 +96,13 @@ Lade **`gedcom-lens.html`** zusammen mit **allen `*.js`-Dateien** aus dem Reposi
 
 ### 2. GEDCOM Lens starten
 
-Du hast zwei Möglichkeiten, den Viewer zu starten und zu teilen:
+Du hast drei Möglichkeiten, den Viewer zu starten und zu teilen:
 
-#### Option A: `gedcom-lens.html` direkt öffnen (empfohlen für die lokale Nutzung)
+#### Online direkt im Browser öffnen
+
+Rufe **[https://rolandscholz.github.io/GEDCOM-Lens/gedcom-lens.html](https://rolandscholz.github.io/GEDCOM-Lens/gedcom-lens.html)** direkt im Browser auf und lade anschließend deine `.ged`-Datei per Drag & Drop oder über **„Öffnen …“**.
+
+#### Option A: `gedcom-lens.html` lokal direkt öffnen (empfohlen für die lokale Nutzung)
 
 1. Doppelklicke auf **`gedcom-lens.html`**, um die Datei in einem modernen Browser zu öffnen (Chrome, Edge, Firefox, Safari).
 2. Lade deinen Stammbaum:

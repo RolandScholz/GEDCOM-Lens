@@ -96,7 +96,11 @@ Download **`gedcom-lens.html`** together with **all `*.js` files** from the repo
 
 ### 2. Run GEDCOM Lens
 
-You have two options to start and share the viewer:
+You have three options to start and share the viewer:
+
+#### Open Directly Online
+
+Launch **[https://rolandscholz.github.io/GEDCOM-Lens/gedcom-lens.html](https://rolandscholz.github.io/GEDCOM-Lens/gedcom-lens.html)** directly in your browser, then load your `.ged` file via drag & drop or **"Open …"**.
 
 #### Option A: Open `gedcom-lens.html` Directly (Recommended for Local Use)
 

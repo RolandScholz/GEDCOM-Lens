@@ -96,7 +96,11 @@ Descarga **`gedcom-lens.html`** junto con **todos los archivos `*.js`** del repo
 
 ### 2. Ejecutar GEDCOM Lens
 
-Tienes dos opciones para iniciar y compartir el visor:
+Tienes tres opciones para iniciar y compartir el visor:
+
+#### Abrir directamente en línea
+
+Abre **[https://rolandscholz.github.io/GEDCOM-Lens/gedcom-lens.html](https://rolandscholz.github.io/GEDCOM-Lens/gedcom-lens.html)** directamente en tu navegador y luego carga tu archivo `.ged` arrastrando y soltando o mediante **«Abrir …»**.
 
 #### Opción A: Abrir `gedcom-lens.html` directamente (recomendado para uso local)
 
