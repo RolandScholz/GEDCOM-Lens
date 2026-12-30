@@ -27,7 +27,7 @@ Un visor GEDCOM interactivo basado en navegador para árboles genealógicos. La 
 
 ### Búsqueda y calculadora de parentesco
 * **Búsqueda rápida:** Búsqueda instantánea por nombre directamente en la cabecera con selección por teclado y recuento de coincidencias.
-* **Búsqueda avanzada de personas:** Crea consultas multigrupo **AND / OR / NOT** por nombres, fechas de nacimiento/defunción/matrimonio (exacta, año o rango), lugares, residencias, profesión, religión, educación, notas, fuentes, sexo, inmigración (incluida la inferida) y más, con manejo opcional de coincidencias inciertas y ordenación por nombre o año de nacimiento.
+* **Búsqueda avanzada de personas:** Crea consultas multigrupo **AND / OR / NOT** por nombres, fechas de nacimiento/defunción/matrimonio (exacta, año o rango), lugares, residencias, profesión, religión, educación, notas, fuentes, sexo, inmigración (incluida la inferida) y más, con manejo opcional de coincidencias inciertas, **soporte de comodines (`*`, p. ej. `Auffe*` o `23.02.*`)** y ordenación por nombre o año de nacimiento.
 * **Calculadora de parentesco:** Elige dos personas cualesquiera (mediante búsqueda o tocando directamente en el árbol) para calcular parentesco consanguíneo, vínculos por matrimonio, rutas no consanguíneas más cortas, distancia generacional y **múltiples rutas de parentesco** (colapso de pedigrí/implex), junto con un diagrama interactivo de la ruta.
 
 ### Codificación por colores y leyendas
@@ -132,7 +132,7 @@ Si deseas un **único archivo HTML** que puedas copiar fácilmente a un smartpho
 
 ## Herramientas
 
-* `bundle_gedcom_lens.py`: Empaqueta `gedcom-lens.html`, `i18n.js`, `search.js`, `family_tree.js`, opcionalmente `world.js`, `countries.js`, opcionalmente `mycountries.js`, `Photos/photos.js` y todas las fotos en un único archivo HTML independiente (`gedcom-lens_complete.html`). Útil para compartir fácilmente el visor del árbol genealógico.
+* `bundle_gedcom_lens.py`: Empaqueta `gedcom-lens.html`, `i18n.js`, `search.js`, `family_tree.js`, opcionalmente `world.js`, `countries.js`, optional `mycountries.js`, `Photos/photos.js` y todas las fotos en un único archivo HTML independiente (`gedcom-lens_complete.html`). Útil para compartir fácilmente el visor del árbol genealógico.
 * `download_photos.py`: Extrae todos los enlaces de fotos de un archivo GEDCOM y los descarga en el subdirectorio `Photos`.
 * `ged_to_js.py`: Convierte un archivo GEDCOM (`family_tree.ged`) en un archivo JS (`family_tree.js`) que puede cargarse directamente en `gedcom-lens.html`.
 

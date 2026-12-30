@@ -27,7 +27,7 @@ Ein interaktiver, browserbasierter GEDCOM-Viewer für Stammbäume. Die Anwendung
 
 ### Suche & Verwandtschaftsrechner
 * **Schnellsuche:** Sofortige Namenssuche direkt in der Kopfzeile mit Tastaturauswahl und Trefferanzahl.
-* **Erweiterte Personensuche:** Erstelle gruppenbasierte **AND / OR / NOT**-Abfragen über Namen, Geburts-, Sterbe- und Heiratsdaten (exakt, Jahr oder Zeitraum), Orte, Wohnorte, Beruf, Religion, Ausbildung, Notizen, Quellen, Geschlecht, Einwanderung (auch abgeleitet) und mehr – mit optionaler Behandlung unsicherer Treffer sowie Sortierung nach Name oder Geburtsjahr.
+* **Erweiterte Personensuche:** Erstelle gruppenbasierte **AND / OR / NOT**-Abfragen über Namen, Geburts-, Sterbe- und Heiratsdaten (exakt, Jahr oder Zeitraum), Orte, Wohnorte, Beruf, Religion, Ausbildung, Notizen, Quellen, Geschlecht, Einwanderung (auch abgeleitet) und mehr – mit optionaler Behandlung unsicherer Treffer, **Wildcard-Unterstützung (`*`, z. B. `Auffe*` oder `23.02.*`)** sowie Sortierung nach Name oder Geburtsjahr.
 * **Verwandtschaftsrechner:** Wähle zwei beliebige Personen (per Suche oder direktem Antippen im Baum), um Blutsverwandtschaft, Heiratsverbindungen, kürzeste Nicht-Blutsverbindungen, Generationenabstand und **mehrere Verwandtschaftspfade** (Ahnenschwund/Implex) inklusive interaktivem Pfaddiagramm zu berechnen.
 
 ### Farbcodierung & Legenden

@@ -161,6 +161,8 @@
   #searchModal .scond input.syr { width: 82px; flex: none; }
   #searchModal .scond label.snot { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; cursor: pointer; }
   #searchModal .sacts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 10px; }
+  #searchModal .shint { font-size: 12px; color: #6b665b; margin: -2px 0 10px; }
+  html[data-theme="dark"] #searchModal .shint { color: var(--muted); }
   #searchModal .srbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
     padding: 6px 0; border-top: 1px solid #e5e0d5; border-bottom: 1px solid #e5e0d5; margin-bottom: 6px; color: #58534a; }
   #searchModal .sres { padding: 7px 9px; border-bottom: 1px solid #eee; cursor: pointer; border-radius: 5px; }
@@ -5343,7 +5345,7 @@ function renderSearchModal() {
                '<span>–</span>' +
                '<input type="text" class="syr" data-cprop="to" placeholder="' + esc(tr('searchTo')) + '" value="' + esc(c.to || '') + '">';
         } else {
-          h += '<input type="text" data-cprop="value" placeholder="' + esc(c.type === 'year' ? '1850' : '12.03.1850') + '" value="' + esc(c.value || '') + '">';
+          h += '<input type="text" data-cprop="value" placeholder="' + esc(c.type === 'year' ? tr('searchPhYear') : tr('searchPhDateExact')) + '" value="' + esc(c.value || '') + '">';
         }
       } else if (kind === 'sex') {
         h += '<span>' + esc(tr('searchOpIs')) + '</span>' +
@@ -5360,7 +5362,7 @@ function renderSearchModal() {
              '<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;"><input type="checkbox" data-cprop="inferred"' + (c.inferred ? ' checked' : '') + '> ' + esc(tr('searchInferred')) + '</label>';
       } else {
         h += '<span>' + esc(tr('searchOpContains')) + '</span>' +
-             '<input type="text" data-cprop="value" value="' + esc(c.value || '') + '">';
+             '<input type="text" data-cprop="value" placeholder="' + esc(tr('searchPhText')) + '" value="' + esc(c.value || '') + '">';
       }
 
       if (g.conds.length > 1) {
@@ -5375,7 +5377,8 @@ function renderSearchModal() {
     '<button type="button" data-sact="addGrp">' + esc(tr('searchAddGroup')) + '</button>' +
     '<button type="button" class="on" data-sact="run">' + esc(tr('searchRun')) + '</button>' +
     '<button type="button" data-sact="reset">' + esc(tr('searchReset')) + '</button>' +
-  '</div>';
+  '</div>' +
+  '<div class="shint">' + esc(tr('searchWildcardHint')) + '</div>';
 
   if (searchHasRun) {
     const sorted = searchResults.slice().sort((a, b) => {

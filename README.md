@@ -27,7 +27,7 @@ An interactive, browser-based GEDCOM viewer for family trees. The application ru
 
 ### Search & Relationship Finder
 * **Quick Search:** Instant name search right in the header with keyboard selection and hit counts.
-* **Advanced Person Search:** Build multi-group **AND / OR / NOT** queries across names, birth/death/marriage dates (exact, year, or range), places, residences, occupation, religion, education, notes, sources, gender, immigration (including inferred), and more, with optional uncertain-match handling and sorting by name or birth year.
+* **Advanced Person Search:** Build multi-group **AND / OR / NOT** queries across names, birth/death/marriage dates (exact, year, or range), places, residences, occupation, religion, education, notes, sources, gender, immigration (including inferred), and more, with optional uncertain-match handling, **wildcard support (`*`, e.g. `Auffe*` or `23.02.*`)**, and sorting by name or birth year.
 * **Relationship Calculator:** Pick any two people (via search or tapping directly on the tree) to compute blood relationships, marriage links, shortest non-blood connection paths, generation distance, and **multiple relationship paths** (pedigree collapse), complete with an interactive path diagram.
 
 ### Color-Coding & Legends

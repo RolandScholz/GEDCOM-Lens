@@ -185,6 +185,67 @@
     return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ß/g, 'ss');
   }
 
+  function hasWildcard(s) {
+    return typeof s === 'string' && s.indexOf('*') !== -1;
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function wildcardToRegex(pattern, anchored) {
+    const parts = pattern.split('*').map(escapeRegex);
+    const body = parts.join('.*');
+    return new RegExp(anchored ? '^' + body + '$' : body);
+  }
+
+  function matchDateWildcard(storedStr, patternRaw, includeUncertain) {
+    if (!storedStr) return false;
+    const pat = String(patternRaw || '').trim();
+    if (!pat) return false;
+
+    const rng = parseDateRange(storedStr, includeUncertain);
+    const p2 = x => String(x).padStart(2, '0');
+    const candidates = [];
+
+    if (rng && rng.exact) {
+      const y = Math.floor(rng.lo / 10000);
+      const m = Math.floor((rng.lo % 10000) / 100);
+      const d = rng.lo % 100;
+      const yStr = String(y);
+      candidates.push(p2(d) + '.' + p2(m) + '.' + yStr);
+      candidates.push(d + '.' + m + '.' + yStr);
+      candidates.push(yStr + '-' + p2(m) + '-' + p2(d));
+    } else if (rng) {
+      const y = Math.floor(rng.lo / 10000);
+      const m = Math.floor((rng.lo % 10000) / 100);
+      const d = rng.lo % 100;
+      const yEnd = Math.floor(rng.hi / 10000);
+      const mEnd = Math.floor((rng.hi % 10000) / 100);
+      const dEnd = rng.hi % 100;
+      if (y === yEnd && m === mEnd && d === 1 && dEnd === daysInMonth(y, m)) {
+        candidates.push(p2(m) + '.' + y);
+        candidates.push(m + '.' + y);
+      } else if (y === yEnd && m === 1 && d === 1 && mEnd === 12 && dEnd === 31) {
+        candidates.push(String(y));
+      } else {
+        candidates.push(p2(d) + '.' + p2(m) + '.' + y);
+        candidates.push(String(y));
+      }
+    }
+
+    const fmt = formatSearchDate(storedStr);
+    if (fmt) candidates.push(fmt);
+    candidates.push(String(storedStr).trim());
+
+    const normPat = normText(pat);
+    const re = wildcardToRegex(normPat, true);
+    for (const c of candidates) {
+      if (re.test(normText(c))) return true;
+    }
+    return false;
+  }
+
   function formatSearchDate(raw) {
     if (!raw) return '';
     const s = String(raw).trim();
@@ -350,13 +411,20 @@
     if (!rng) return false;
 
     const type = cond.type || 'range';
+    const rawVal = String(cond.value || cond.from || '').trim();
     if (type === 'exact') {
-      const target = parseSingleDatePart(cond.value || cond.from || '');
+      if (hasWildcard(rawVal)) {
+        return matchDateWildcard(storedStr, rawVal, includeUncertain);
+      }
+      const target = parseSingleDatePart(rawVal);
       if (!target || !target.exact || !rng.exact) return false;
       return rng.lo === target.lo && rng.hi === target.hi;
     }
     if (type === 'year') {
-      const y = parseInt(cond.value || cond.from || '', 10);
+      if (hasWildcard(rawVal)) {
+        return matchDateWildcard(storedStr, rawVal, includeUncertain);
+      }
+      const y = parseInt(rawVal, 10);
       if (isNaN(y)) return false;
       const qLo = dayNum(y, 1, 1), qHi = dayNum(y, 12, 31);
       return rng.lo <= qHi && rng.hi >= qLo;
@@ -479,9 +547,12 @@
       reason = r.reason || '';
     } else {
       const q = normText(cond.value || '').trim();
+      const qRe = (q && hasWildcard(q)) ? wildcardToRegex(q, false) : null;
       const matchStr = (s) => {
         const str = (s || '').trim();
-        return str !== '' && (!q || str.includes(q));
+        if (str === '') return false;
+        if (!q) return true;
+        return qRe ? qRe.test(str) : str.includes(q);
       };
       if (f === 'anyName') {
         for (let i = 0; i < c.anyNameNorm.length; i++) {
