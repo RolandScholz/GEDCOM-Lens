@@ -4462,6 +4462,7 @@ function computeGroupMetrics(list) {
   const cMap = new Map();
   let knownCountry = 0, noPlace = 0, unknownPlace = 0;
   let ageSum = 0, ageCnt = 0, oldestLivingOrDied = null;
+  const ageBuckets = new Array(11).fill(0); // 0-9, 10-19, ..., 90-99, 100+
   const givenCnt = new Map(), surCnt = new Map(), placeCnt = new Map();
   let parentWithKids = 0, totalKids = 0;
 
@@ -4477,6 +4478,8 @@ function computeGroupMetrics(list) {
     if (p.by !== null && p.dy !== null && p.dy >= p.by && (p.dy - p.by) <= 125) {
       const age = p.dy - p.by;
       ageSum += age; ageCnt++;
+      const bi = Math.min(10, Math.floor(age / 10));
+      ageBuckets[bi]++;
       if (!oldestLivingOrDied || age > oldestLivingOrDied.age) oldestLivingOrDied = { p, age };
     }
     if (p.given) {
@@ -4509,6 +4512,7 @@ function computeGroupMetrics(list) {
     unknownPlace,
     avgAge: ageCnt ? (ageSum / ageCnt) : null,
     ageCnt,
+    ageBuckets,
     oldestPerson: oldestLivingOrDied,
     topGiven: topList(givenCnt, 20),
     topSurname: topList(surCnt, 20),
@@ -4646,6 +4650,21 @@ function renderStatsModal() {
     if (m.oldestPerson) {
       h += '<div class="kv"><span>' + esc(tr('statsMaxAge')) + '</span><span><a href="#" data-i="' + m.oldestPerson.p.idx + '">' +
         esc(fullName(m.oldestPerson.p)) + '</a> (' + esc(tr('statsYears', { n: m.oldestPerson.age })) + ')</span></div>';
+    }
+    if (st.isGlobal && m.ageCnt > 0 && m.ageBuckets) {
+      const labels = ['< 10', '10–19', '20–29', '30–39', '40–49', '50–59', '60–69', '70–79', '80–89', '90–99', '100+'];
+      const maxB = Math.max(1, ...m.ageBuckets);
+      h += '<div style="margin:8px 0 4px;font-weight:600;">' + esc(tr('statsAgeDist')) + '</div>';
+      for (let i = 0; i < m.ageBuckets.length; i++) {
+        const cnt = m.ageBuckets[i];
+        const w = cnt ? Math.max(2, Math.round(cnt * 100 / maxB)) : 0;
+        const lbl = i === 0 ? tr('statsAgeUnder10') : (i === 10 ? tr('statsAge100Plus') : labels[i] + ' ' + tr('statsAgeYearsShort'));
+        h += '<div class="bar-row">' +
+          '<div class="bar-lbl" title="' + esc(lbl) + '">' + esc(lbl) + '</div>' +
+          '<div class="bar-trk"><div class="bar-fill" style="width:' + w + '%;background:#2f5d8a;"></div></div>' +
+          '<div class="bar-val">' + cnt + ' (' + pct(cnt, m.ageCnt) + ')</div>' +
+          '</div>';
+      }
     }
     h += '<div class="kv"><span>' + esc(tr('statsAvgKids')) + '</span><span>' +
       esc(m.avgKids !== null ? tr('statsAvgKidsVal', { k: fmtNum(m.avgKids, 1), n: m.parentWithKids }) : '–') + '</span></div>';
