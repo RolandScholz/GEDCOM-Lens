@@ -74,7 +74,7 @@
   #unmatched .um b { font-weight: 400; color: #6b665b; }
   #unmatched .ft { padding: 10px 14px; }
   #statsModal { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); width: 640px; max-width: 94vw; max-height: calc(100vh - 76px);
-    overflow: auto; background: #fff; border: 1px solid #b9b3a6; border-radius: 10px; display: none; z-index: 42;
+    overflow: auto; background: #fff; border: 1px solid #b9b3a6; border-radius: 10px; display: none; z-index: 47;
     box-shadow: 0 10px 32px rgba(0,0,0,.3); font-size: 13px; line-height: 1.45; }
   #statsModal .hd { padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: 0;
     background: #faf8f3; border-bottom: 1px solid #ddd; font-size: 15px; z-index: 2; }
@@ -4522,10 +4522,13 @@ function computeGroupMetrics(list) {
   };
 }
 
-function computeGlobalStats() {
-  const all = D.people;
+function computeGlobalStats(subset, customTitle) {
+  const isFiltered = Array.isArray(subset);
+  const all = isFiltered ? subset : D.people;
   let mCnt = 0, fCnt = 0, uCnt = 0, photoCnt = 0;
   let oldestBorn = null, youngestBorn = null;
+  const famSet = new Set();
+  const layers = new Set();
   for (const p of all) {
     if (p.sex === 'M') mCnt++;
     else if (p.sex === 'F') fCnt++;
@@ -4535,12 +4538,20 @@ function computeGlobalStats() {
       if (!oldestBorn || p.by < oldestBorn.by) oldestBorn = p;
       if (!youngestBorn || p.by > youngestBorn.by) youngestBorn = p;
     }
+    if (isFiltered) {
+      if (p.layer >= 0) layers.add(p.layer);
+      for (const f of p.fams) famSet.add(f);
+      for (const f of p.famc) famSet.add(f);
+    }
   }
   return {
     isGlobal: true,
+    isFiltered,
+    customTitle: customTitle || '',
+    peopleList: all,
     peopleCount: all.length,
-    famsCount: D.fams.length,
-    genCount: D.maxLayer + 1,
+    famsCount: isFiltered ? famSet.size : D.fams.length,
+    genCount: isFiltered ? layers.size : (D.maxLayer + 1),
     photoCount: photoCnt,
     mCnt, fCnt, uCnt,
     oldestBorn,
@@ -4564,7 +4575,7 @@ function renderStatsModal() {
 
   if (st.isGlobal) {
     m = st.metrics.all;
-    h += '<div class="hd"><div><b>' + esc(tr('globalStatsTitle')) + '</b></div><button data-act="close">' + esc(tr('close')) + '</button></div><div class="body">';
+    h += '<div class="hd"><div><b>' + esc(st.customTitle || tr('globalStatsTitle')) + '</b></div><button data-act="close">' + esc(tr('close')) + '</button></div><div class="body">';
     h += '<h4>' + esc(tr('gStatsOverview')) + '</h4>';
     h += '<div class="kgrid">' +
       '<div class="kpi"><b>' + st.peopleCount + '</b><span>' + esc(tr('gStatsPeople')) + '</span></div>' +
@@ -4685,13 +4696,16 @@ function renderStatsModal() {
   if (st.isGlobal) {
     const todayStats = new Date();
     const upcoming3 = [];
-    for (const p of D.people) {
+    const annivPeople = st.peopleList || D.people;
+    const annivSet = st.isFiltered ? new Set(annivPeople) : null;
+    for (const p of annivPeople) {
       for (const b of personUpcomingBadges(p, 3, todayStats)) {
         upcoming3.push({ days: b.days, kind: b.kind, icon: b.icon, md: b.md, p });
       }
     }
     for (const f of D.fams) {
       if (f.parents.length < 2) continue;
+      if (annivSet && !f.parents.some(p => annivSet.has(p))) continue;
       const mInfo = famUpcomingMarriage(f, 3, todayStats);
       if (mInfo) {
         upcoming3.push({ days: mInfo.days, kind: 'marr', icon: mInfo.icon, md: mInfo.md, p: f.parents[0], p2: f.parents[1] });
@@ -4749,9 +4763,9 @@ function openPersonStats(p) {
   renderStatsModal();
 }
 
-function openGlobalStats() {
+function openGlobalStats(subset, customTitle) {
   if (!D) { setStat(tr('needGedcom')); return; }
-  currentStats = computeGlobalStats();
+  currentStats = computeGlobalStats(Array.isArray(subset) ? subset : null, customTitle);
   statsScope = 'all';
   renderStatsModal();
 }
@@ -5379,13 +5393,17 @@ function renderSearchModal() {
     });
     const cntLbl = sorted.length === 1 ? tr('searchFoundOne') : sorted.length === 0 ? tr('searchNone') : tr('searchFound', { n: sorted.length });
     h += '<div class="srbar"><span><b>' + esc(cntLbl) + '</b></span>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+      (sorted.length > 0
+        ? '<button type="button" data-sact="stats">' + esc(tr('globalStatsBtn')) + '</button>'
+        : '') +
       (sorted.length > 1
         ? '<label>' + esc(tr('searchSortLabel')) + ' <select id="sSortSel">' +
             '<option value="name"' + (searchSort === 'name' ? ' selected' : '') + '>' + esc(tr('searchSortName')) + '</option>' +
             '<option value="birth"' + (searchSort === 'birth' ? ' selected' : '') + '>' + esc(tr('searchSortBirth')) + '</option>' +
           '</select></label>'
         : '') +
-    '</div>';
+      '</div></div>';
 
     const slice = sorted.slice(0, searchShown);
     for (const r of slice) {
@@ -5503,6 +5521,9 @@ $('searchModal').addEventListener('click', e => {
   } else if (act === 'more') {
     searchShown += 200;
     renderSearchModal();
+  } else if (act === 'stats') {
+    const people = searchResults.map(r => r.p);
+    openGlobalStats(people, tr('globalStatsBtn') + ' — ' + tr('searchModalTitle') + ' (' + people.length + ')');
   }
 });
 
