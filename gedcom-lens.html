@@ -4995,11 +4995,6 @@ function runPlausibilityCheck() {
       add('warn', 'dates', p, tr('plausAgeExtreme', { age: dDate.y - bDate.y, b: bDate.raw, d: dDate.raw }));
     }
 
-    // Living person born more than 120 years ago -> error
-    if (!p.death && bDate && (curYear - bDate.y) > 120) {
-      add('err', 'dates', p, tr('plausLivingOver120', { age: curYear - bDate.y, b: bDate.raw }));
-    }
-
     // 2. Check person events
     const tagCounts = {};
     for (const e of (p.det ? p.det.evs : [])) {
